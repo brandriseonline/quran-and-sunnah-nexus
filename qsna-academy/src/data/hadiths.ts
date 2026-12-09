@@ -1,0 +1,111 @@
+import type { SacredText } from "@/types";
+
+export const hadiths: SacredText[] = [
+  {
+    id: "quran-studies",
+    narration: "قال رسول الله ﷺ",
+    arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+    english: "The best among you are those who learn the Quran and teach it.",
+    references: ["Sahih al-Bukhari 5027"],
+  },
+  {
+    id: "quran-studies-ayah",
+    narration: "قال الله تعالى",
+    arabic: "وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا",
+    english: "And recite the Quran with measured recitation.",
+    references: ["Surah Al-Muzzammil 73:4"],
+  },
+  {
+    id: "quran-studies-hadith",
+    narration: "قال رسول الله ﷺ",
+    arabic: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ",
+    english: "The best among you are those who learn the Quran and teach it.",
+    references: ["Sahih al-Bukhari 5027"],
+  },
+  {
+    id: "hadith-sunnah",
+    narration: "قال رسول الله ﷺ",
+    arabic: "نَضَّرَ اللَّهُ امْرَأً سَمِعَ مِنَّا حَدِيثًا فَحَفِظَهُ حَتَّى يُبَلِّغَهُ",
+    english:
+      "May Allah brighten the face of the person who hears a Hadith from us, memorizes it, and conveys it to others.",
+    references: ["Jami at-Tirmidhi 2656"],
+  },
+  {
+    id: "hadith-sunnah-ayah",
+    narration: "قال الله تعالى",
+    arabic: "وَمَا آتَاكُمُ الرَّسُولُ فَخُذُوهُ وَمَا نَهَاكُمْ عَنْهُ فَانْتَهُوا",
+    english: "Whatever the Messenger gives you, take it; and whatever he forbids you, refrain from it.",
+    references: ["Surah Al-Hashr 59:7"],
+  },
+  {
+    id: "hadith-sunnah-hadith",
+    narration: "قال رسول الله ﷺ",
+    arabic: "نَضَّرَ اللَّهُ امْرَأً سَمِعَ مِنَّا حَدِيثًا فَحَفِظَهُ حَتَّى يُبَلِّغَهُ غَيْرَهُ",
+    english:
+      "May Allah brighten the face of the person who hears a Hadith from us, memorizes it, and conveys it to others.",
+    references: ["Jami at-Tirmidhi 2656"],
+  },
+  {
+    id: "fiqh-shariah",
+    narration: "قال رسول الله ﷺ",
+    arabic: "مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ",
+    english: "When Allah intends good for a person, He grants him understanding of the religion.",
+    references: ["Sahih al-Bukhari 71", "Sahih Muslim 1037"],
+  },
+  {
+    id: "fiqh-shariah-ayah",
+    narration: "قال الله تعالى",
+    arabic: "فَاسْأَلُوا أَهْلَ الذِّكْرِ إِن كُنتُمْ لَا تَعْلَمُونَ",
+    english: "So ask the people of knowledge if you do not know.",
+    references: ["Surah An-Nahl 16:43"],
+  },
+  {
+    id: "fiqh-shariah-hadith",
+    narration: "قال رسول الله ﷺ",
+    arabic: "مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ",
+    english: "When Allah intends good for a person, He grants him understanding of the religion.",
+    references: ["Sahih al-Bukhari 71", "Sahih Muslim 1037"],
+  },
+  {
+    id: "aqeedah-ayah",
+    narration: "قال الله تعالى",
+    arabic: "فَاعْلَمْ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ",
+    english: "Know that there is no deity worthy of worship except Allah.",
+    references: ["Surah Muhammad 47:19"],
+  },
+  {
+    id: "aqeedah-hadith",
+    narration: "قال رسول الله ﷺ",
+    arabic: "مَنْ مَاتَ وَهُوَ يَعْلَمُ أَنَّهُ لَا إِلَٰهَ إِلَّا اللَّهُ دَخَلَ الْجَنَّةَ",
+    english: "Whoever dies knowing that there is no deity worthy of worship except Allah will enter Paradise.",
+    references: ["Sahih Muslim 26"],
+  },
+  {
+    id: "arabic-nahw-ayah",
+    narration: "قال الله تعالى",
+    arabic: "وَمَا أَرْسَلْنَا مِن رَّسُولٍ إِلَّا بِلِسَانِ قَوْمِهِ لِيُبَيِّنَ لَهُمْ",
+    english: "We sent every Messenger in the language of his people so that he could clearly explain to them.",
+    references: ["Surah Ibrahim 14:4"],
+  },
+  {
+    id: "arabic-nahw-hadith",
+    narration: "قال رسول الله ﷺ",
+    arabic: "بَلِّغُوا عَنِّي وَلَوْ آيَةً",
+    english: "Convey from me, even if it is only one verse.",
+    references: ["Sahih al-Bukhari 3461"],
+  },
+  {
+    id: "arabic-language-ayah",
+    narration: "قال الله تعالى",
+    arabic: "إِنَّا جَعَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ",
+    english: "Indeed, We have made it an Arabic Quran so that you may understand.",
+    references: ["Surah Az-Zukhruf 43:3"],
+  },
+  {
+    id: "arabic-language-hadith",
+    narration: "قال رسول الله ﷺ",
+    arabic: "إِنَّ مِنَ الْبَيَانِ لَسِحْرًا",
+    english: "Indeed, some forms of eloquent speech have a powerful, captivating effect.",
+    references: ["Sahih al-Bukhari 5767"],
+  },
+];

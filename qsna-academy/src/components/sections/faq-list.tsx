@@ -1,0 +1,38 @@
+import { ChevronDown } from "lucide-react";
+import type { Faq } from "@/types";
+
+type FaqGroup = {
+  category: string;
+  items: Faq[];
+};
+
+export function FaqList({ groups }: { groups: FaqGroup[] }) {
+  return (
+    <div className="space-y-9">
+      {groups.map((group) => (
+        <section key={group.category} aria-labelledby={`faq-${group.category}`}>
+          <h2 id={`faq-${group.category}`} className="font-heading text-xl font-semibold">
+            {group.category}
+          </h2>
+          <div className="mt-4 space-y-3">
+            {group.items.map((faq) => (
+              <details
+                key={faq.id}
+                className="surface group p-5 [&_summary::-webkit-details-marker]:hidden"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+                  {faq.question}
+                  <ChevronDown
+                    className="size-4 shrink-0 text-brand-emerald transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}

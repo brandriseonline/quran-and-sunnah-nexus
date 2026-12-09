@@ -1,0 +1,88 @@
+import type { Article } from "@/types";
+
+export const articles: Article[] = [
+  {
+    slug: "building-a-reading-routine",
+    title: "Building a Steady Quran Reading Routine",
+    excerpt:
+      "A practical routine for busy learners: small daily sessions, regular revision and realistic goals.",
+    category: "Learning habits",
+    publishedAt: "2026-12-08",
+    image: "/Gemini_Generated_Image_tiq0artiq0artiq0.jpg",
+    imageAlt: "Quran foundations learning path artwork",
+    body: [
+      "Many learners begin with a burst of energy, study for long hours for a few days, and then find it difficult to continue. A steady routine is usually more beneficial than an ambitious start that cannot be maintained. The aim is not to finish everything quickly, but to build a lifelong relationship with the Quran.",
+      "The Prophet ﷺ taught that the most beloved deeds to Allah are those done consistently, even if they are small. This principle is especially helpful for Quran learning. Ten focused minutes every day can produce more progress over a year than occasional long sessions followed by weeks of no study.",
+      "Start by choosing a realistic time and place. For some people, the quiet after Fajr works best. For others, a short session before sleeping is easier. Keep your copy of the Quran, a notebook and a pen nearby so that you do not waste time searching for them. Put your phone away or silence notifications during the session.",
+      "Set a small weekly target. You might decide to read one new line each day and revise the previous lesson, or to spend five minutes on recitation and five minutes on revision. A teacher can help you choose a target that matches your level. The target should be clear enough that you know whether you have completed it.",
+      "Always begin with revision before moving to new material. Read the previous lesson aloud, even if it feels simple. Revision protects what you have already learned and makes new lessons easier. If a word or rule keeps causing difficulty, write it in your notebook and ask your teacher about it in the next class.",
+      "A teacher is important because Quran reading is a listening and speaking skill. A book or an app cannot hear the difference between similar letters or notice when a vowel is being stretched incorrectly. A weekly lesson with a qualified teacher gives you correction and accountability. Between lessons, practise the exact corrections you were given.",
+      "Keep your progress simple. Tick each day on a small calendar and write one line about what you revised. If you miss a day, do not try to punish yourself by doubling the next session. Simply return to the routine. Consistency is built by starting again, not by never missing a day.",
+      "Finally, remember that progress in Quran reading is gradual. Some weeks will feel easy and others will feel slow. Make dua for consistency, keep your intention sincere, and focus on the next small step. A calm and regular routine will serve you far better than pressure and irregular effort.",
+    ],
+    isDemo: false,
+  },
+  {
+    slug: "asking-better-questions",
+    title: "How to Ask Better Questions in an Online Islamic Class",
+    excerpt:
+      "Turn confusion into clear, useful questions that help your teacher and improve your learning.",
+    category: "Study skills",
+    publishedAt: "2026-12-04",
+    image: "/Gemini_Generated_Image_p07u1gp07u1gp07u.jpg",
+    imageAlt: "Arabic learning path artwork",
+    body: [
+      "Online classes can move quickly, and it is easy to reach the end of a lesson without fully understanding one point. Asking a good question is one of the most useful learning skills a student can develop. A clear question helps the teacher see exactly where the difficulty is and gives you a better answer.",
+      "The first step is to be specific. Instead of saying, “I do not understand Tajweed,” try to identify the exact issue. For example, you might say, “I am not sure how to pronounce the ghunnah in this example,” or “I do not understand why this letter is read heavily rather than lightly.”",
+      "Point to the exact place in the lesson. Type the Arabic word, share your screen, or mention the page and line number. In an online class, a short message such as “the third word in the second line” saves time and prevents confusion. If you are attending a live session, use the chat or ask permission to speak.",
+      "Explain what you have already tried. This helps the teacher avoid repeating an explanation you already understand. You could say, “I listened to the example twice. I think the noon is hidden, but I am not sure whether this is ikhfa or idgham.” This shows your teacher where your understanding stops.",
+      "Ask one main question at a time. When several questions are mixed together, the answer can become difficult to follow. Write your questions in a notebook during the lesson and mark the most important one. After it has been answered, you can ask the next question if there is time.",
+      "Ask for correction, not only explanation. In recitation and Arabic, understanding a rule is not the same as being able to apply it. A useful request is: “Can you listen to me recite this line and correct me?” This gives the teacher a chance to identify the actual mistake rather than only discussing the theory.",
+      "If a question needs a long answer, ask whether it can be discussed at the end of the class or in the next lesson. This respects the teacher's time and the other students' learning. Write the question down so that you do not forget it. A short follow-up message after class can also be helpful if the teacher allows it.",
+      "Asking questions is part of the etiquette of seeking knowledge. It is not a sign that you are a weak student. A thoughtful question shows that you are listening, reflecting and taking responsibility for your learning. With practice, you will become more confident and your lessons will become more effective.",
+    ],
+    isDemo: false,
+  },
+  {
+    slug: "understanding-tajweed-terms",
+    title: "Understanding Common Tajweed Terms",
+    excerpt:
+      "A beginner-friendly guide to the Tajweed words you will hear in Quran classes.",
+    category: "Quran",
+    publishedAt: "2026-11-28",
+    image: "/Gemini_Generated_Image_2geekb2geekb2gee.jpg",
+    imageAlt: "Islamic knowledge learning path artwork",
+    body: [
+      "Tajweed is the study of reciting the Quran correctly, giving every letter its right and its due. When you begin Tajweed classes, your teacher may use Arabic terms that sound unfamiliar at first. Learning a few common terms makes corrections easier to understand and remember, but it does not replace listening and practising with a teacher.",
+      "Makharij refers to the articulation points of the letters. It is about where a sound is produced: the throat, the tongue, the lips, the nasal cavity or the oral cavity. For example, the letter ha (ح) comes from the middle of the throat, while the letter ba (ب) is produced with the lips. A teacher can show you the correct placement and listen to your attempt.",
+      "Sifat refers to the qualities or characteristics of a letter. These include whether a letter is heavy or light, whether it has a whistling sound, and whether it is pronounced with the lips or the tongue. Sifat helps explain why two letters that look similar may sound different in recitation.",
+      "Ghunnah is the nasal sound that is especially associated with the letters noon (ن) and meem (م). It is not simply a matter of making the voice quiet; the sound should come through the nose with the correct duration. The exact amount of ghunnah depends on the rule being applied, so your teacher should demonstrate it and correct you.",
+      "Izhar, idgham, ikhfa and iqlab are rules connected to noon sakinah and tanween. Izhar means clear pronunciation. Idgham means merging one letter into another. Ikhfa means hiding or partially concealing the sound. Iqlab means changing the noon into a meem sound before the letter ba. These terms describe what happens at specific letter combinations, and each rule has its own details.",
+      "Madd means elongation. The natural madd is the basic lengthening of a vowel, while secondary madd rules can lengthen the sound for a longer period. Qalqalah is an echoing or bouncing sound that occurs with five letters when they carry a sukoon: qaf, ta, ba, jim and dal. Tafkheem means heaviness, while tarqeeq means lightness.",
+      "These terms are useful labels, but they are not a substitute for practice. Reading a definition does not train the tongue to produce the sound correctly. Listen to your teacher, repeat after them, and ask for correction when you are unsure. Record short practice notes after each lesson so that you remember exactly what needs work.",
+      "Do not be discouraged if the vocabulary feels large at the beginning. Most students learn these terms gradually through repeated examples. Focus on one or two rules at a time, practise them in short portions, and review them regularly. Over time, the language of Tajweed becomes familiar and your recitation becomes more accurate.",
+    ],
+    isDemo: false,
+  },
+  {
+    slug: "learning-with-family",
+    title: "Learning the Quran Together as a Family",
+    excerpt:
+      "A simple family routine that helps children and adults learn without pressure or comparison.",
+    category: "Family learning",
+    publishedAt: "2026-11-20",
+    image: "/Gemini_Generated_Image_7o42ef7o42ef7o42.jpg",
+    imageAlt: "Personal development learning path artwork",
+    body: [
+      "Learning the Quran together can strengthen a family and make study a normal part of daily life. It can also become a source of pressure if parents expect the same pace from every child. A good family routine is short, predictable and encouraging. The goal is to build a positive relationship with the Quran, not to turn the home into a competition.",
+      "Choose a realistic time that the family can keep. Ten minutes after Maghrib or a short session before bedtime is often easier than a long weekend lesson. Keep the atmosphere calm and avoid using the session as a punishment. If children know that the routine is part of the day, they are more likely to accept it.",
+      "Different family members can work at different levels during the same session. Young children might practise letters or short surahs, older children can revise their recitation, and adults can study Tajweed or translation. Sitting together does not mean everyone must study the same page. What matters is that each person has a clear task.",
+      "Let children take an active role. Ask them to recite what they know, explain a simple point, or choose a short surah for the family to read together. Praise effort rather than comparing one child with another. A child who feels embarrassed or pressured may begin to associate Quran learning with stress, which is the opposite of what parents want.",
+      "Parents should also participate. When children see their parents reading, listening and asking questions, they learn that Quran study is a lifelong practice. It is helpful for parents to admit when they are still learning. This creates an environment where questions are welcome and mistakes are corrected without shame.",
+      "Keep the session varied. You might spend one day on recitation, another on a short story from the seerah, and another on memorising a brief passage. Use authentic sources and avoid unreliable stories. A family discussion about one verse or hadith can be more memorable than a long lecture.",
+      "Review and celebrate small milestones. A simple family chart can show who has completed their revision, but it should encourage rather than divide the children. When someone reaches a goal, acknowledge it with a kind word or a small family treat. The purpose is not to reward worship as a performance, but to show appreciation for effort.",
+      "If a child struggles, speak to their teacher rather than forcing more practice. A qualified teacher can suggest a different approach, a shorter session or a more suitable level. Above all, keep the home a place of encouragement. A positive experience with Quran learning in childhood can last for many years.",
+    ],
+    isDemo: false,
+  },
+];
