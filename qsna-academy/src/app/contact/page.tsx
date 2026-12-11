@@ -90,6 +90,28 @@ export default async function ContactPage() {
               <div className="surface p-5">
                 <div className="flex gap-4">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-emerald/10 text-brand-emerald">
+                    <ArrowRight className="size-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="font-heading text-base font-semibold text-foreground">
+                      Email
+                    </h3>
+                    <a
+                      href={`mailto:${siteConfig.contact.email}`}
+                      className="mt-1 inline-flex text-sm font-semibold text-brand-emerald underline-offset-4 hover:underline"
+                    >
+                      {siteConfig.contact.email}
+                    </a>
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                      You can also email the academy directly.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="surface p-5">
+                <div className="flex gap-4">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-emerald/10 text-brand-emerald">
                     <Globe2 className="size-5" aria-hidden="true" />
                   </span>
                   <div>

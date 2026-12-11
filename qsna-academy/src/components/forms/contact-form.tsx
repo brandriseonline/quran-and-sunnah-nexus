@@ -136,6 +136,8 @@ export function ContactForm({ courses }: ContactFormProps) {
   }
 
   function buildWhatsAppMessage(current: ContactFormState) {
+    const selectedCourse = courses.find((course) => course.id === current.course);
+    const courseLabel = selectedCourse?.title ?? current.course;
     const lines = [
       "Assalam-o-Alaikum! I would like to contact Quran & Sunnah Nexus Academy.",
       "",
@@ -146,7 +148,7 @@ export function ContactForm({ courses }: ContactFormProps) {
     if (current.phone.trim()) lines.push(`WhatsApp/Phone: ${current.phone.trim()}`);
     if (current.country.trim()) lines.push(`Country: ${current.country.trim()}`);
     lines.push(`Subject: ${current.subject}`);
-    if (current.course.trim()) lines.push(`Course/Area: ${current.course}`);
+    if (courseLabel.trim()) lines.push(`Course/Area: ${courseLabel}`);
     lines.push(`Preferred contact method: ${current.contactMethod}`);
     lines.push("", "Message:", current.message.trim());
 

@@ -19,7 +19,7 @@ export const siteConfig: SiteConfig = {
     { name: "YouTube", url: null },
   ],
   contact: {
-    email: null,
-    location: "Contact details to be confirmed by the academy",
+    email: "quransunnahnexusacademy@gmail.com",
+    location: "Online worldwide",
   },
 };

@@ -83,7 +83,11 @@ export function Footer() {
                 WhatsApp: {siteConfig.whatsapp.displayNumber}
               </a>
             </li>
-            <li>{siteConfig.contact.email ?? "Email: to be confirmed"}</li>
+            <li>
+              <a className="hover:text-white" href={`mailto:${siteConfig.contact.email}`}>
+                {siteConfig.contact.email}
+              </a>
+            </li>
             <li>{siteConfig.contact.location}</li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-2">

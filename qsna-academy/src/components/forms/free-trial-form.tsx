@@ -6,8 +6,8 @@ import { CheckCircle2, LockKeyhole, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/utils";
+import { siteConfig } from "@/data/site-config";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 type FreeTrialFormProps = {
@@ -621,7 +621,7 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
           />
           <div>
             <Label htmlFor="trial-privacyAcknowledged" className="cursor-pointer text-sm leading-6 font-normal text-foreground">
-              I have read the privacy notice and understand that this is a demo form. <span className="text-destructive">*</span>
+              I have read the privacy notice and consent to the academy contacting me about this trial request. <span className="text-destructive">*</span>
             </Label>
             <Link href="/privacy-policy" className="mt-1 block text-xs text-brand-emerald underline underline-offset-4">
               Read the privacy notice
