@@ -26,7 +26,7 @@ const expectations = [
   {
     icon: ShieldCheck,
     title: "Only essential details",
-    description: "A short request form asks only what is needed to prepare your WhatsApp message.",
+    description: "A short request form securely sends only the essential details to the academy.",
   },
 ];
 
