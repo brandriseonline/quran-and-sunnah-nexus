@@ -22,7 +22,7 @@ const exploreLinks = [
   { href: "/global-classes", label: "Global classes" },
   { href: "/explore-islam", label: "Explore Islam" },
   { href: "/learning-paths", label: "Learning paths" },
-  { href: "/teachers", label: "Teachers" },
+  { href: "/teachers", label: "Our Faculty" },
   { href: "/pricing", label: "Pricing" },
 ];
 

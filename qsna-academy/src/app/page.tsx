@@ -8,7 +8,6 @@ import { FaqList } from "@/components/sections/faq-list";
 import { HeroHadith } from "@/components/sections/hero-hadith";
 import { TestimonialCard } from "@/components/sections/testimonial-card";
 import { CourseCard } from "@/components/courses/course-card";
-import { TeacherCard } from "@/components/teachers/teacher-card";
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/data/site-config";
 import {
@@ -17,7 +16,6 @@ import {
   getFeaturedCourses,
   getHadithById,
   getLearningPaths,
-  getTeachers,
   getTestimonials,
 } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
@@ -25,12 +23,11 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata: Metadata = pageMetadata("Home", siteConfig.description);
 
 export default async function Home() {
-  const [categories, featuredCourses, paths, teachers, testimonials, faqGroups, featuredHadith] =
+  const [categories, featuredCourses, paths, testimonials, faqGroups, featuredHadith] =
     await Promise.all([
       getCategories(),
       getFeaturedCourses(),
       getLearningPaths(),
-      getTeachers(),
       getTestimonials(),
       getFaqGroups(),
       getHadithById("quran-studies"),
@@ -173,20 +170,26 @@ export default async function Home() {
       </section>
 
       <section className="container-qsna py-16">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <SectionHeading
-            eyebrow="Faculty"
-            title="Meet our teachers"
-            description="Qualified teachers for Quran, Tajweed, Arabic and Islamic studies."
-          />
-          <Link href="/teachers" className="pb-8 text-sm font-semibold text-brand-emerald hover:underline">
-            View all teachers →
-          </Link>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {teachers.map((teacher) => (
-            <TeacherCard key={teacher.slug} teacher={teacher} compact />
-          ))}
+        <div className="grid gap-8 rounded-3xl border border-brand-emerald/12 bg-white/70 p-8 shadow-sm lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <div>
+            <SectionHeading
+              eyebrow="Faculty"
+              title="Our Esteemed and Qualified Faculty"
+              description="A collective team of qualified scholars and Islamic educators committed to authentic learning, clear guidance, and steady student care."
+            />
+          </div>
+          <div className="lg:pb-8">
+            <p className="text-sm leading-7 text-muted-foreground sm:text-base">
+              At QSNA, students learn under a qualified academic teaching team focused on sound
+              understanding, good character, and practical application of the Quran and Sunnah.
+            </p>
+            <Link
+              href="/teachers"
+              className={buttonVariants({ size: "lg", className: "mt-6 bg-brand-emerald text-white hover:bg-brand-emerald/90" })}
+            >
+              Explore Our Faculty <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -1,13 +1,12 @@
 import type { MetadataRoute } from "next";
-import { getArticles, getCourses, getGlobalRegions, getLearningPaths, getTeachers } from "@/lib/data";
+import { getArticles, getCourses, getGlobalRegions, getLearningPaths } from "@/lib/data";
 
 const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [courses, paths, teachers, articles, regions] = await Promise.all([
+  const [courses, paths, articles, regions] = await Promise.all([
     getCourses(),
     getLearningPaths(),
-    getTeachers(),
     getArticles(),
     getGlobalRegions(),
   ]);
@@ -19,7 +18,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/explore-islam",
     "/learning-paths",
     "/global-classes",
-    "/teachers",
     "/pricing",
     "/free-trial",
     "/how-it-works",
@@ -50,12 +48,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.6,
-    })),
-    ...teachers.map((teacher) => ({
-      url: `${baseUrl}/teachers/${teacher.slug}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
     })),
     ...articles.map((article) => ({
       url: `${baseUrl}/blog/${article.slug}`,

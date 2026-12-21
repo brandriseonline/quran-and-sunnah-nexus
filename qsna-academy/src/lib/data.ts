@@ -1,12 +1,11 @@
 import { articles } from "@/data/articles";
 import { categories } from "@/data/categories";
-import { courseDetails, courseTeachers } from "@/data/course-details";
+import { courseDetails } from "@/data/course-details";
 import { courses } from "@/data/courses";
 import { faqs } from "@/data/faqs";
 import { globalRegions } from "@/data/global-regions";
 import { hadiths } from "@/data/hadiths";
 import { learningPaths } from "@/data/learning-paths";
-import { teachers } from "@/data/teachers";
 import { testimonials } from "@/data/testimonials";
 import type {
   Article,
@@ -17,7 +16,6 @@ import type {
   GlobalRegion,
   LearningPath,
   SacredText,
-  Teacher,
   Testimonial,
 } from "@/types";
 
@@ -66,10 +64,6 @@ export async function getCourseDetailBySlug(slug: string): Promise<CourseDetail 
   return courseDetails.find((detail) => detail.slug === slug);
 }
 
-export async function getCourseTeacherSlug(slug: string): Promise<string | undefined> {
-  return courseTeachers[slug];
-}
-
 export async function getCoursesBySlugs(slugs: string[]): Promise<Course[]> {
   return slugs
     .map((slug) => courses.find((course) => course.slug === slug))
@@ -82,14 +76,6 @@ export async function getLearningPaths(): Promise<LearningPath[]> {
 
 export async function getLearningPathBySlug(slug: string): Promise<LearningPath | undefined> {
   return learningPaths.find((path) => path.slug === slug);
-}
-
-export async function getTeachers(): Promise<Teacher[]> {
-  return teachers;
-}
-
-export async function getTeacherBySlug(slug: string): Promise<Teacher | undefined> {
-  return teachers.find((teacher) => teacher.slug === slug);
 }
 
 export async function getTestimonials(): Promise<Testimonial[]> {

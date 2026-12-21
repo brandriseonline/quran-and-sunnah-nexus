@@ -44,9 +44,9 @@ export const faqs: Faq[] = [
   {
     id: "teachers-01",
     category: "Faculty",
-    question: "Are the teacher profiles real?",
+    question: "How are teachers presented on the website?",
     answer:
-      "Yes. Teacher profiles show the academy's faculty information, qualifications, teaching areas and experience as provided by the academy.",
+      "QSNA presents its teaching faculty as a qualified collective team. Students and families can contact the academy through official channels for guidance, scheduling, and course support.",
     isDemo: false,
   },
   {

@@ -47,9 +47,9 @@ const inclusions = [
   },
   {
     icon: GraduationCap,
-    title: "Qualified teachers",
+    title: "Qualified faculty",
     description:
-      "Learn with Huffaz, Alim/Alimah graduates and Tajweed specialists. Teacher profiles are available to review.",
+      "Learn with qualified Huffaz, Alim/Alimah graduates and Tajweed specialists through the academy's guided teaching team.",
   },
   {
     icon: Eye,
@@ -367,7 +367,7 @@ export default function PricingPage() {
               Clear answers before you start
             </h2>
             <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base">
-              Still comparing options? The academy can confirm timings, teacher
+              Still comparing options? The academy can confirm timings,
               availability and family pricing before you book.
             </p>
             <a

@@ -15,9 +15,8 @@ import {
 import { PageHero } from "@/components/layout/page-hero";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { CtaSection } from "@/components/sections/cta";
-import { TeacherCard } from "@/components/teachers/teacher-card";
 import { buttonVariants } from "@/components/ui/button";
-import { getCategories, getTeachers } from "@/lib/data";
+import { getCategories } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata(
@@ -74,7 +73,7 @@ const approach = [
 ];
 
 export default async function AboutPage() {
-  const [teachers, categories] = await Promise.all([getTeachers(), getCategories()]);
+  const categories = await getCategories();
 
   return (
     <>
@@ -213,23 +212,26 @@ export default async function AboutPage() {
       </section>
 
       <section className="container-qsna py-16">
-        <div className="flex flex-wrap items-end justify-between gap-5">
-          <SectionHeading
-            eyebrow="Our faculty"
-            title="Learn with qualified teachers"
-            description="Our teachers combine classical training with the patience and flexibility needed for online one-to-one learning."
-          />
-          <Link
-            href="/teachers"
-            className="mb-8 inline-flex items-center gap-1 text-sm font-semibold text-brand-emerald hover:underline"
-          >
-            View all teachers <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {teachers.map((teacher) => (
-            <TeacherCard key={teacher.slug} teacher={teacher} />
-          ))}
+        <div className="grid gap-8 rounded-3xl border border-brand-emerald/12 bg-white/70 p-8 shadow-sm lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <div>
+            <SectionHeading
+              eyebrow="Our faculty"
+              title="Our Esteemed and Qualified Faculty"
+              description="A collective teaching team dedicated to authentic instruction, patient guidance, and a supportive online learning environment."
+            />
+          </div>
+          <div className="lg:pb-8">
+            <p className="text-sm leading-7 text-muted-foreground sm:text-base">
+              QSNA presents its faculty collectively to maintain a professional learning
+              environment and keep student communication through official academy channels.
+            </p>
+            <Link
+              href="/teachers"
+              className={buttonVariants({ size: "lg", className: "mt-6 bg-brand-emerald text-white hover:bg-brand-emerald/90" })}
+            >
+              Explore Our Faculty <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
