@@ -65,7 +65,7 @@ export default async function Home() {
         eyebrow="Online Quran & Islamic Studies"
         title="Learn the Quran and Sunnah with clarity and care"
         description="One-to-one online classes, structured learning paths and qualified teachers — a calm, trustworthy place to begin your journey."
-        top={featuredHadith ? <HeroHadith hadith={featuredHadith} /> : undefined}
+        top={featuredHadith ? <HeroHadith hadith={featuredHadith} compact /> : undefined}
       >
         <Link href="/courses" className={buttonVariants({ size: "lg" })}>
           Explore courses <ArrowRight className="size-4" aria-hidden="true" />

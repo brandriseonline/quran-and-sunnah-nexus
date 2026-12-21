@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Clock3, MessageCircle, Video } from "lucide-react";
+import { ArrowRight, Clock3, Video } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { getGlobalRegionBySlug, getGlobalRegions } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -60,7 +61,7 @@ export default async function GlobalRegionPage({ params }: GlobalRegionPageProps
             <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold uppercase">Regional guidance</p>
             <h2 className="mt-4 font-heading text-3xl font-semibold text-foreground">How classes would be arranged</h2>
             <p className="mt-4 text-base leading-7 text-muted-foreground">
-              {region.schedulingNote} The trial form collects preferred days and times so a suitable schedule can be discussed
+              {region.schedulingNote} The trial form collects a preferred class time so a suitable schedule can be discussed
               during the complimentary session.
             </p>
 
@@ -74,7 +75,7 @@ export default async function GlobalRegionPage({ params }: GlobalRegionPageProps
                 <span className="text-sm leading-6 text-muted-foreground">Timing discussed with the learner or parent or guardian.</span>
               </li>
               <li className="flex gap-3">
-                <MessageCircle className="mt-0.5 size-5 shrink-0 text-brand-emerald" aria-hidden="true" />
+                <WhatsAppIcon className="mt-0.5 size-5 shrink-0 text-brand-emerald" aria-hidden="true" />
                 <span className="text-sm leading-6 text-muted-foreground">WhatsApp available for enquiries before booking.</span>
               </li>
             </ul>
@@ -93,7 +94,7 @@ export default async function GlobalRegionPage({ params }: GlobalRegionPageProps
               </Button>
               <Button asChild variant="outline" className="w-full">
                 <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="size-4" aria-hidden="true" /> Ask on WhatsApp
+                  <WhatsAppIcon className="size-4" aria-hidden="true" /> Ask on WhatsApp
                 </a>
               </Button>
             </div>

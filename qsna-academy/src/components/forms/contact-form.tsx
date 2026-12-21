@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -16,6 +17,7 @@ type ContactFormState = {
   fullName: string;
   email: string;
   phone: string;
+  nativeLanguage: string;
   country: string;
   subject: string;
   course: string;
@@ -30,6 +32,7 @@ const initialState: ContactFormState = {
   fullName: "",
   email: "",
   phone: "",
+  nativeLanguage: "",
   country: "",
   subject: "",
   course: "",
@@ -38,12 +41,23 @@ const initialState: ContactFormState = {
   privacyAcknowledged: false,
 };
 
+const nativeLanguages = [
+  "English",
+  "Portuguese",
+  "Arabic (العربية)",
+  "French (Français)",
+  "German (Deutsch)",
+  "Spanish (Español)",
+  "Other",
+];
+
 const subjects = [
-  "Course guidance",
-  "Free trial and scheduling",
-  "Fees and plans",
-  "Existing student support",
-  "General enquiry",
+  "Quran Reading with Tajweed",
+  "Hifz-ul-Quran",
+  "Islamic Studies / Dars-e-Nizami",
+  "Arabic Language",
+  "Hadith & Fiqh Specialization",
+  "Other / General Inquiry",
 ];
 
 const contactMethods = ["WhatsApp", "Email", "Either is fine"];
@@ -119,6 +133,9 @@ export function ContactForm({ courses }: ContactFormProps) {
     if (current.phone.trim() && !/^\+?[0-9\s().-]{7,20}$/.test(current.phone.trim())) {
       next.phone = "Enter a valid number, including the country code.";
     }
+    if (!current.nativeLanguage) {
+      next.nativeLanguage = "Select your native language.";
+    }
     if (!current.subject) {
       next.subject = "Select a subject for your enquiry.";
     }
@@ -146,6 +163,7 @@ export function ContactForm({ courses }: ContactFormProps) {
     ];
 
     if (current.phone.trim()) lines.push(`WhatsApp/Phone: ${current.phone.trim()}`);
+    lines.push(`Native language: ${current.nativeLanguage}`);
     if (current.country.trim()) lines.push(`Country: ${current.country.trim()}`);
     lines.push(`Subject: ${current.subject}`);
     if (courseLabel.trim()) lines.push(`Course/Area: ${courseLabel}`);
@@ -201,7 +219,7 @@ export function ContactForm({ courses }: ContactFormProps) {
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild className="bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
             <a href={messageUrl} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="size-4" aria-hidden="true" /> Open WhatsApp message
+              <WhatsAppIcon className="size-4" aria-hidden="true" /> Open WhatsApp message
             </a>
           </Button>
           <Button variant="outline" onClick={resetDemo}>
@@ -295,6 +313,28 @@ export function ContactForm({ courses }: ContactFormProps) {
                 aria-invalid={Boolean(errors.phone)}
                 aria-describedby={errors.phone ? "contact-phone-error" : undefined}
               />
+            </Field>
+
+            <Field
+              id="contact-nativeLanguage"
+              label="Native language"
+              error={errors.nativeLanguage}
+            >
+              <select
+                id="contact-nativeLanguage"
+                className={fieldClass(Boolean(errors.nativeLanguage))}
+                value={values.nativeLanguage}
+                onChange={(event) => setField("nativeLanguage", event.target.value)}
+                aria-invalid={Boolean(errors.nativeLanguage)}
+                aria-describedby={errors.nativeLanguage ? "contact-nativeLanguage-error" : undefined}
+              >
+                <option value="">Select your native language</option>
+                {nativeLanguages.map((language) => (
+                  <option key={language} value={language}>
+                    {language}
+                  </option>
+                ))}
+              </select>
             </Field>
 
             <Field

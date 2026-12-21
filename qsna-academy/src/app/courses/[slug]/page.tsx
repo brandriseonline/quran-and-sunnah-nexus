@@ -9,7 +9,6 @@ import {
   Clock,
   GraduationCap,
   Layers,
-  MessageCircle,
   ScrollText,
   UserRound,
 } from "lucide-react";
@@ -18,6 +17,7 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { CtaSection } from "@/components/sections/cta";
 import { CourseCard } from "@/components/courses/course-card";
 import { buttonVariants } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import {
   getCategoryById,
   getCourseBySlug,
@@ -306,7 +306,7 @@ export default async function CourseDetailPage({ params }: CourseDetailProps) {
               rel="noopener noreferrer"
               className={buttonVariants({ variant: "outline", size: "lg", className: "mt-3 w-full" })}
             >
-              <MessageCircle className="size-4" aria-hidden="true" /> Ask on WhatsApp
+              <WhatsAppIcon className="size-4" aria-hidden="true" /> Ask on WhatsApp
             </a>
           </div>
         </aside>

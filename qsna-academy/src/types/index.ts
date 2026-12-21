@@ -127,7 +127,7 @@ export type GlobalRegion = DemoRecord & {
 };
 
 export type SocialLink = {
-  name: "Instagram" | "TikTok" | "Facebook" | "YouTube";
+  name: "Instagram" | "TikTok" | "Facebook" | "YouTube" | "X";
   url?: string | null;
 };
 

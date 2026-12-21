@@ -1,5 +1,6 @@
-import { Clock3, MessageCircle, ShieldCheck, Video } from "lucide-react";
+import { Clock3, ShieldCheck, Video } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { FreeTrialForm } from "@/components/forms/free-trial-form";
 import { siteConfig } from "@/data/site-config";
 import { getCourses } from "@/lib/data";
@@ -24,8 +25,8 @@ const expectations = [
   },
   {
     icon: ShieldCheck,
-    title: "Guardian-aware details",
-    description: "Guardian information and consent are requested only for learners under 18.",
+    title: "Only essential details",
+    description: "A short request form asks only what is needed to prepare your WhatsApp message.",
   },
 ];
 
@@ -37,7 +38,7 @@ export default async function FreeTrialPage() {
       <PageHero
         eyebrow="Free trial"
         title="Book your 3-day free trial"
-        description="Share a few details so we can arrange your complimentary 3-day trial and discuss the right starting point for you."
+        description="Share only the essentials so we can arrange your complimentary 3-day trial and discuss the right starting point for you."
       />
 
       <section className="container-qsna grid gap-12 py-16 lg:grid-cols-[0.85fr_1.65fr] lg:gap-16">
@@ -61,7 +62,7 @@ export default async function FreeTrialPage() {
           </div>
 
           <div className="rounded-2xl border border-border bg-card/60 p-6">
-            <MessageCircle className="size-5 text-brand-gold" aria-hidden="true" />
+            <WhatsAppIcon className="size-5 text-brand-gold" aria-hidden="true" />
             <h2 className="mt-4 font-heading text-lg font-semibold text-foreground">Prefer to ask first?</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
               WhatsApp is available for enquiries: {siteConfig.whatsapp.displayNumber}.

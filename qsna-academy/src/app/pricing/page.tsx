@@ -11,7 +11,6 @@ import {
   GraduationCap,
   HeartHandshake,
   Landmark,
-  MessageCircle,
   RefreshCw,
   ShieldCheck,
   UserCheck,
@@ -23,6 +22,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { CtaSection } from "@/components/sections/cta";
 import { PricingPlans } from "@/components/pricing/pricing-plans";
 import { buttonVariants } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { pageMetadata } from "@/lib/metadata";
 import { whatsappUrl } from "@/lib/whatsapp";
 
@@ -217,7 +217,7 @@ export default function PricingPage() {
             rel="noopener noreferrer"
             className={cn(buttonVariants({ size: "lg" }), "shrink-0")}
           >
-            <MessageCircle className="size-4" aria-hidden="true" />
+            <WhatsAppIcon className="size-4" aria-hidden="true" />
             Request family quote
           </a>
         </div>
@@ -347,7 +347,7 @@ export default function PricingPage() {
                   "mt-6 w-full bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90"
                 )}
               >
-                <MessageCircle className="size-4" aria-hidden="true" />
+                <WhatsAppIcon className="size-4" aria-hidden="true" />
                 Sponsor on WhatsApp
               </a>
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-white/55">
@@ -378,7 +378,7 @@ export default function PricingPage() {
               rel="noopener noreferrer"
               className={cn(buttonVariants({ size: "lg" }), "mt-6")}
             >
-              <MessageCircle className="size-4" aria-hidden="true" />
+              <WhatsAppIcon className="size-4" aria-hidden="true" />
               Ask about pricing
             </a>
           </div>
