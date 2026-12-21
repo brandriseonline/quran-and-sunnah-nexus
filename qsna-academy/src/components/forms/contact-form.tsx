@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, LoaderCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { Label } from "@/components/ui/label";
@@ -24,9 +24,10 @@ type ContactFormState = {
   contactMethod: string;
   message: string;
   privacyAcknowledged: boolean;
+  website: string;
 };
 
-type ContactFormErrors = Partial<Record<keyof ContactFormState, string>>;
+type ContactFormErrors = Partial<Record<keyof ContactFormState, string>> & { form?: string };
 
 const initialState: ContactFormState = {
   fullName: "",
@@ -39,6 +40,7 @@ const initialState: ContactFormState = {
   contactMethod: "",
   message: "",
   privacyAcknowledged: false,
+  website: "",
 };
 
 const nativeLanguages = [
@@ -64,7 +66,7 @@ const contactMethods = ["WhatsApp", "Email", "Either is fine"];
 
 function fieldClass(hasError?: boolean) {
   return cn(
-    "mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground shadow-sm outline-none placeholder:text-muted-foreground/70 focus-visible:border-brand-emerald focus-visible:ring-2 focus-visible:ring-brand-emerald/25",
+    "mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground shadow-sm outline-none placeholder:text-muted-foreground/70 focus-visible:border-brand-emerald focus-visible:ring-2 focus-visible:ring-brand-emerald/25 disabled:cursor-not-allowed disabled:opacity-70",
     hasError && "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/25"
   );
 }
@@ -106,15 +108,14 @@ export function ContactForm({ courses }: ContactFormProps) {
   const [values, setValues] = useState<ContactFormState>(initialState);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function setField<K extends keyof ContactFormState>(
-    field: K,
-    value: ContactFormState[K]
-  ) {
+  function setField<K extends keyof ContactFormState>(field: K, value: ContactFormState[K]) {
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => {
       const next = { ...current };
       delete next[field];
+      delete next.form;
       return next;
     });
   }
@@ -122,37 +123,20 @@ export function ContactForm({ courses }: ContactFormProps) {
   function validate(current: ContactFormState): ContactFormErrors {
     const next: ContactFormErrors = {};
 
-    if (!current.fullName.trim()) {
-      next.fullName = "Enter your full name.";
-    }
-    if (!current.email.trim()) {
-      next.email = "Enter an email address.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(current.email.trim())) {
-      next.email = "Enter a valid email address.";
-    }
-    if (current.phone.trim() && !/^\+?[0-9\s().-]{7,20}$/.test(current.phone.trim())) {
-      next.phone = "Enter a valid number, including the country code.";
-    }
-    if (!current.nativeLanguage) {
-      next.nativeLanguage = "Select your native language.";
-    }
-    if (!current.subject) {
-      next.subject = "Select a subject for your enquiry.";
-    }
-    if (!current.contactMethod) {
-      next.contactMethod = "Select how you would prefer to be contacted.";
-    }
-    if (!current.message.trim()) {
-      next.message = "Write a short message so the academy can help.";
-    }
-    if (!current.privacyAcknowledged) {
-      next.privacyAcknowledged = "Please confirm you have read the privacy policy.";
-    }
+    if (!current.fullName.trim()) next.fullName = "Enter your full name.";
+    if (!current.email.trim()) next.email = "Enter an email address.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(current.email.trim())) next.email = "Enter a valid email address.";
+    if (current.phone.trim() && !/^\+?[0-9\s().-]{7,20}$/.test(current.phone.trim())) next.phone = "Enter a valid number, including the country code.";
+    if (!current.nativeLanguage) next.nativeLanguage = "Select your native language.";
+    if (!current.subject) next.subject = "Select a subject for your enquiry.";
+    if (!current.contactMethod) next.contactMethod = "Select how you would prefer to be contacted.";
+    if (!current.message.trim()) next.message = "Write a short message so the academy can help.";
+    if (!current.privacyAcknowledged) next.privacyAcknowledged = "Please confirm you have read the privacy policy.";
 
     return next;
   }
 
-  function buildWhatsAppMessage(current: ContactFormState) {
+  function buildWhatsAppFallback(current: ContactFormState) {
     const selectedCourse = courses.find((course) => course.id === current.course);
     const courseLabel = selectedCourse?.title ?? current.course;
     const lines = [
@@ -161,7 +145,6 @@ export function ContactForm({ courses }: ContactFormProps) {
       `Name: ${current.fullName.trim()}`,
       `Email: ${current.email.trim()}`,
     ];
-
     if (current.phone.trim()) lines.push(`WhatsApp/Phone: ${current.phone.trim()}`);
     lines.push(`Native language: ${current.nativeLanguage}`);
     if (current.country.trim()) lines.push(`Country: ${current.country.trim()}`);
@@ -169,16 +152,17 @@ export function ContactForm({ courses }: ContactFormProps) {
     if (courseLabel.trim()) lines.push(`Course/Area: ${courseLabel}`);
     lines.push(`Preferred contact method: ${current.contactMethod}`);
     lines.push("", "Message:", current.message.trim());
-
-    return lines.join("\n");
+    return whatsappUrl(lines.join("\n"));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) return;
+
     const nextErrors = validate(values);
     setErrors(nextErrors);
 
-    const firstError = Object.keys(nextErrors)[0];
+    const firstError = Object.keys(nextErrors).find((key) => key !== "form");
     if (firstError) {
       requestAnimationFrame(() =>
         document.getElementById(`contact-${firstError}`)?.focus()
@@ -186,19 +170,59 @@ export function ContactForm({ courses }: ContactFormProps) {
       return;
     }
 
-    const url = whatsappUrl(buildWhatsAppMessage(values));
-    window.open(url, "_blank", "noopener,noreferrer");
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setErrors({});
+
+    const selectedCourse = courses.find((course) => course.id === values.course);
+    const courseLabel = selectedCourse?.title ?? values.course;
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: values.fullName.trim(),
+          email: values.email.trim(),
+          phone: values.phone.trim(),
+          nativeLanguage: values.nativeLanguage,
+          country: values.country.trim(),
+          subject: values.subject,
+          course: courseLabel,
+          contactMethod: values.contactMethod,
+          message: values.message.trim(),
+          privacyAcknowledged: values.privacyAcknowledged,
+          website: values.website,
+        }),
+      });
+
+      const result = (await response.json().catch(() => null)) as
+        | { ok: boolean; error?: string; errors?: Record<string, string> }
+        | null;
+
+      if (!response.ok || !result?.ok) {
+        setErrors({
+          ...(result?.errors ?? {}),
+          form: result?.error ?? "We could not send your enquiry right now. Please try again.",
+        });
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setErrors({ form: "We could not send your enquiry right now. Please check your connection and try again." });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
-  function resetDemo() {
+  function resetForm() {
     setValues(initialState);
     setErrors({});
     setSubmitted(false);
+    setIsSubmitting(false);
   }
 
   if (submitted) {
-    const messageUrl = whatsappUrl(buildWhatsAppMessage(values));
     return (
       <div
         role="status"
@@ -207,23 +231,18 @@ export function ContactForm({ courses }: ContactFormProps) {
         <span className="flex size-12 items-center justify-center rounded-full bg-brand-emerald/10 text-brand-emerald">
           <CheckCircle2 className="size-6" aria-hidden="true" />
         </span>
-        <h2 className="mt-6 font-heading text-3xl font-semibold text-foreground">
-          WhatsApp message ready
-        </h2>
+        <h2 className="mt-6 font-heading text-3xl font-semibold text-foreground">Enquiry submitted successfully</h2>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-          Your details have been added to a WhatsApp message. WhatsApp should have opened in a new tab. If it did not open, use the button below to open it.
-        </p>
-        <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Press Send in WhatsApp to complete your enquiry.
+          Your enquiry has been submitted successfully. Our academy team will review your request and contact you soon.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild className="bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
-            <a href={messageUrl} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon className="size-4" aria-hidden="true" /> Open WhatsApp message
+          <Button asChild variant="outline">
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon className="size-4" aria-hidden="true" /> Message on WhatsApp
             </a>
           </Button>
-          <Button variant="outline" onClick={resetDemo}>
-            Edit details
+          <Button onClick={resetForm} className="bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
+            Send another enquiry
           </Button>
         </div>
       </div>
@@ -252,18 +271,25 @@ export function ContactForm({ courses }: ContactFormProps) {
       </div>
 
       <div className="p-6 sm:p-8">
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="contact-website">Website</label>
+          <input
+            id="contact-website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={values.website}
+            onChange={(event) => setField("website", event.target.value)}
+          />
+        </div>
+
         <section>
           <div className="flex items-center gap-3">
             <span className="flex size-8 items-center justify-center rounded-full bg-brand-emerald/10 text-sm font-bold text-brand-emerald">
               1
             </span>
             <div>
-              <h3 className="font-heading text-lg font-semibold text-foreground">
-                Your details
-              </h3>
-              <p className="text-xs text-muted-foreground">
-                So the academy knows who to reply to.
-              </p>
+              <h3 className="font-heading text-lg font-semibold text-foreground">Your details</h3>
+              <p className="text-xs text-muted-foreground">So the academy knows who to reply to.</p>
             </div>
           </div>
 
@@ -276,6 +302,8 @@ export function ContactForm({ courses }: ContactFormProps) {
                 onChange={(event) => setField("fullName", event.target.value)}
                 placeholder="Your complete name"
                 autoComplete="name"
+                maxLength={120}
+                disabled={isSubmitting}
                 aria-invalid={Boolean(errors.fullName)}
                 aria-describedby={errors.fullName ? "contact-fullName-error" : undefined}
               />
@@ -290,6 +318,8 @@ export function ContactForm({ courses }: ContactFormProps) {
                 onChange={(event) => setField("email", event.target.value)}
                 placeholder="you@example.com"
                 autoComplete="email"
+                maxLength={160}
+                disabled={isSubmitting}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? "contact-email-error" : undefined}
               />
@@ -310,21 +340,20 @@ export function ContactForm({ courses }: ContactFormProps) {
                 onChange={(event) => setField("phone", event.target.value)}
                 placeholder="+00 000 0000000"
                 autoComplete="tel"
+                maxLength={40}
+                disabled={isSubmitting}
                 aria-invalid={Boolean(errors.phone)}
                 aria-describedby={errors.phone ? "contact-phone-error" : undefined}
               />
             </Field>
 
-            <Field
-              id="contact-nativeLanguage"
-              label="Native language"
-              error={errors.nativeLanguage}
-            >
+            <Field id="contact-nativeLanguage" label="Native language" error={errors.nativeLanguage}>
               <select
                 id="contact-nativeLanguage"
                 className={fieldClass(Boolean(errors.nativeLanguage))}
                 value={values.nativeLanguage}
                 onChange={(event) => setField("nativeLanguage", event.target.value)}
+                disabled={isSubmitting}
                 aria-invalid={Boolean(errors.nativeLanguage)}
                 aria-describedby={errors.nativeLanguage ? "contact-nativeLanguage-error" : undefined}
               >
@@ -351,6 +380,10 @@ export function ContactForm({ courses }: ContactFormProps) {
                 onChange={(event) => setField("country", event.target.value)}
                 placeholder="e.g. United Kingdom"
                 autoComplete="country-name"
+                maxLength={120}
+                disabled={isSubmitting}
+                aria-invalid={Boolean(errors.country)}
+                aria-describedby={errors.country ? "contact-country-error" : undefined}
               />
             </Field>
           </div>
@@ -362,12 +395,8 @@ export function ContactForm({ courses }: ContactFormProps) {
               2
             </span>
             <div>
-              <h3 className="font-heading text-lg font-semibold text-foreground">
-                Your enquiry
-              </h3>
-              <p className="text-xs text-muted-foreground">
-                Tell us what you would like to know.
-              </p>
+              <h3 className="font-heading text-lg font-semibold text-foreground">Your enquiry</h3>
+              <p className="text-xs text-muted-foreground">Tell us what you would like to know.</p>
             </div>
           </div>
 
@@ -378,6 +407,7 @@ export function ContactForm({ courses }: ContactFormProps) {
                 className={fieldClass(Boolean(errors.subject))}
                 value={values.subject}
                 onChange={(event) => setField("subject", event.target.value)}
+                disabled={isSubmitting}
                 aria-invalid={Boolean(errors.subject)}
                 aria-describedby={errors.subject ? "contact-subject-error" : undefined}
               >
@@ -390,17 +420,13 @@ export function ContactForm({ courses }: ContactFormProps) {
               </select>
             </Field>
 
-            <Field
-              id="contact-course"
-              label="Course or area"
-              required={false}
-              error={errors.course}
-            >
+            <Field id="contact-course" label="Course or area" required={false} error={errors.course}>
               <select
                 id="contact-course"
                 className={fieldClass(Boolean(errors.course))}
                 value={values.course}
                 onChange={(event) => setField("course", event.target.value)}
+                disabled={isSubmitting}
               >
                 <option value="">General guidance / not sure</option>
                 {courses.map((course) => (
@@ -411,12 +437,7 @@ export function ContactForm({ courses }: ContactFormProps) {
               </select>
             </Field>
 
-            <Field
-              id="contact-contactMethod"
-              label="Preferred contact method"
-              error={errors.contactMethod}
-              className="sm:col-span-2"
-            >
+            <Field id="contact-contactMethod" label="Preferred contact method" error={errors.contactMethod} className="sm:col-span-2">
               <div className="mt-2 grid gap-2 sm:grid-cols-3">
                 {contactMethods.map((method) => (
                   <label
@@ -435,6 +456,7 @@ export function ContactForm({ courses }: ContactFormProps) {
                       value={method}
                       checked={values.contactMethod === method}
                       onChange={(event) => setField("contactMethod", event.target.value)}
+                      disabled={isSubmitting}
                       className="size-4 accent-brand-emerald"
                     />
                     {method}
@@ -442,22 +464,13 @@ export function ContactForm({ courses }: ContactFormProps) {
                 ))}
               </div>
               {errors.contactMethod && (
-                <p
-                  id="contact-contactMethod-error"
-                  role="alert"
-                  className="mt-1.5 text-sm text-destructive"
-                >
+                <p id="contact-contactMethod-error" role="alert" className="mt-1.5 text-sm text-destructive">
                   {errors.contactMethod}
                 </p>
               )}
             </Field>
 
-            <Field
-              id="contact-message"
-              label="Your message"
-              error={errors.message}
-              className="sm:col-span-2"
-            >
+            <Field id="contact-message" label="Your message" error={errors.message} className="sm:col-span-2">
               <textarea
                 id="contact-message"
                 rows={6}
@@ -465,6 +478,8 @@ export function ContactForm({ courses }: ContactFormProps) {
                 value={values.message}
                 onChange={(event) => setField("message", event.target.value)}
                 placeholder="Tell us about your goals, preferred timings or any question you have."
+                maxLength={4000}
+                disabled={isSubmitting}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "contact-message-error" : undefined}
               />
@@ -481,45 +496,46 @@ export function ContactForm({ courses }: ContactFormProps) {
               id="contact-privacyAcknowledged"
               type="checkbox"
               checked={values.privacyAcknowledged}
-              onChange={(event) =>
-                setField("privacyAcknowledged", event.target.checked)
-              }
+              onChange={(event) => setField("privacyAcknowledged", event.target.checked)}
+              disabled={isSubmitting}
               className="mt-1 size-4 rounded border-border accent-brand-emerald"
               aria-invalid={Boolean(errors.privacyAcknowledged)}
-              aria-describedby={
-                errors.privacyAcknowledged ? "contact-privacyAcknowledged-error" : undefined
-              }
+              aria-describedby={errors.privacyAcknowledged ? "contact-privacyAcknowledged-error" : undefined}
             />
             <span>
               I have read the{" "}
-              <Link
-                href="/privacy-policy"
-                className="font-medium text-brand-emerald underline underline-offset-4"
-              >
+              <Link href="/privacy-policy" className="font-medium text-brand-emerald underline underline-offset-4">
                 privacy policy
               </Link>{" "}
               and understand how my details would be used for this enquiry.
             </span>
           </label>
           {errors.privacyAcknowledged && (
-            <p
-              id="contact-privacyAcknowledged-error"
-              role="alert"
-              className="mt-1.5 text-sm text-destructive"
-            >
+            <p id="contact-privacyAcknowledged-error" role="alert" className="mt-1.5 text-sm text-destructive">
               {errors.privacyAcknowledged}
             </p>
+          )}
+
+          {errors.form && (
+            <div role="alert" className="mt-5 rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm leading-6 text-destructive">
+              <p>{errors.form}</p>
+              <a href={buildWhatsAppFallback(values)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-medium underline underline-offset-4">
+                <WhatsAppIcon className="size-4" aria-hidden="true" /> Contact us on WhatsApp instead
+              </a>
+            </div>
           )}
 
           <Button
             type="submit"
             size="lg"
-            className="mt-6 w-full bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90"
+            disabled={isSubmitting}
+            className="mt-6 w-full bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90 disabled:opacity-60"
           >
-            <Send className="size-4" aria-hidden="true" /> Send message
+            {isSubmitting ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
+            {isSubmitting ? "Sending..." : "Send message"}
           </Button>
           <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">
-            Submitting opens WhatsApp with your message ready to send to the academy.
+            Your message is submitted securely to the academy team.
           </p>
         </div>
       </div>
