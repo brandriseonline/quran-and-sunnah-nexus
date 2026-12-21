@@ -52,17 +52,17 @@ export const faqs: Faq[] = [
   {
     id: "pricing-01",
     category: "Pricing",
-    question: "Where can I see fees?",
+    question: "How are fees discussed?",
     answer:
-      "Visit the Pricing page to see monthly plans by region, including family discounts and what each plan includes. For an exact quote for your schedule or family, contact the academy on WhatsApp.",
+      "QSNA does not publish fixed course fees. After understanding your course, schedule, class format, and learning goals, the academy discusses a suitable learning plan and mutually agrees on fees with you.",
     isDemo: false,
   },
   {
     id: "pricing-02",
     category: "Pricing",
-    question: "How do I pay the tuition fee?",
+    question: "How is payment handled?",
     answer:
-      "Tuition is paid monthly by direct bank transfer or international remittance (such as Wise, Remitly or Western Union). After your 3-day free trial and plan selection, the academy shares verified payment details and country-specific instructions on WhatsApp.",
+      "Payment arrangements are discussed directly with the academy after your learning plan and fees are mutually agreed upon. No payment is required for the 3-day free trial, and the academy shares the appropriate payment details for your country when needed.",
     isDemo: false,
   },
   {

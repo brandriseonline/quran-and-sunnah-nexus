@@ -2,40 +2,40 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
-  Banknote,
+  BookOpenCheck,
+  CalendarClock,
   Check,
   ChevronDown,
+  CircleDollarSign,
   ClipboardCheck,
   Eye,
   Globe2,
   GraduationCap,
   HeartHandshake,
-  Landmark,
+  MessageCircle,
   RefreshCw,
   ShieldCheck,
   UserCheck,
   Users,
-  Wallet,
 } from "lucide-react";
 import { cn } from "cn";
 import { PageHero } from "@/components/layout/page-hero";
 import { CtaSection } from "@/components/sections/cta";
 import { PricingPlans } from "@/components/pricing/pricing-plans";
 import { buttonVariants } from "@/components/ui/button";
-import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { pageMetadata } from "@/lib/metadata";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = pageMetadata(
   "Pricing",
-  "Simple monthly one-to-one Quran and Islamic class plans across the USA, UK, Canada, Australia, Europe and the Gulf."
+  "Flexible, consultation-based Quran and Islamic class pricing tailored to each student's learning needs."
 );
 
 const heroPoints = [
   "3-day complimentary free trial",
-  "20%–30% family sibling discounts",
+  "Fees discussed after consultation",
   "100% one-on-one scholar attention",
-  "14-day money-back guarantee",
+  "Flexible learning options",
 ];
 
 const inclusions = [
@@ -65,9 +65,9 @@ const inclusions = [
   },
   {
     icon: ClipboardCheck,
-    title: "Monthly progress reports",
+    title: "Progress updates",
     description:
-      "Receive clear updates on Tajweed milestones, memorization retention and the teacher's next learning targets.",
+      "Receive clear feedback on learning milestones, recitation progress, and the teacher's next targets.",
   },
   {
     icon: RefreshCw,
@@ -77,63 +77,81 @@ const inclusions = [
   },
 ];
 
-const sponsorPoints = [
-  "Covers tutor time, learning materials and class resources",
-  "Monthly progress updates and recitation recordings",
-  "Support one student or several; pause or stop anytime",
+const pricingHighlights = [
+  {
+    icon: CircleDollarSign,
+    title: "Personalized Pricing",
+    description: "Fees are discussed according to individual learning requirements.",
+  },
+  {
+    icon: BookOpenCheck,
+    title: "Flexible Learning Options",
+    description: "Pricing may vary depending on the selected course and class format.",
+  },
+  {
+    icon: MessageCircle,
+    title: "Individual Consultation",
+    description:
+      "Students can contact the academy to discuss their learning preferences and suitable fees.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "No Fixed Packages",
+    description: "All fees are discussed and mutually agreed upon before enrollment.",
+  },
 ];
 
-const paymentMethods = [
+const consultationSteps = [
   {
-    icon: Landmark,
-    title: "Direct bank transfer",
+    icon: CalendarClock,
+    title: "Share your learning needs",
     description:
-      "Monthly tuition can be paid by direct bank transfer. Available for students in the UK, USA, Canada, Australia, Europe, the Gulf and other regions where transfer is supported.",
+      "Tell us the course, preferred schedule, class format, and learning goals for the student.",
   },
   {
-    icon: Wallet,
-    title: "International remittance",
+    icon: Users,
+    title: "Receive a suitable plan",
     description:
-      "International transfer services such as Wise, Remitly or Western Union can be used where bank transfer is not convenient.",
+      "The academy recommends a learning plan based on level, pace, and the support needed.",
   },
   {
-    icon: Banknote,
-    title: "Payment details after trial",
+    icon: CircleDollarSign,
+    title: "Agree on fees together",
     description:
-      "After your 3-day free trial and plan selection, the academy will share the verified payment details and instructions for your country on WhatsApp.",
+      "Fees are discussed clearly and mutually agreed upon before enrollment. No fixed public packages.",
   },
 ];
 
 const pricingFaqs = [
   {
+    question: "Do you show fixed course prices on the website?",
+    answer:
+      "No. QSNA discusses fees individually with each student or family. Pricing is mutually agreed upon after understanding the course, class format, schedule, and learning goals.",
+  },
+  {
     question: "Is the trial really free?",
     answer:
-      "Yes. The 3-day trial is complimentary and carries no obligation. It gives you time to meet the teacher, discuss your level and see whether the academy is the right fit.",
+      "Yes. The 3-day trial is complimentary and carries no obligation. It gives you time to meet the teacher, discuss your level, and understand a suitable learning plan.",
+  },
+  {
+    question: "How is pricing decided?",
+    answer:
+      "Pricing depends on factors such as the selected course, class format, schedule, student level, and learning needs. The academy will discuss suitable options with you directly.",
   },
   {
     question: "Are there any registration or admission fees?",
     answer:
-      "No. The monthly plan is the only required fee. There are no registration charges, no long-term contracts and no hidden add-ons.",
+      "Any fee details are discussed clearly before enrollment. There are no fixed public packages displayed on the website, and the academy confirms the agreed arrangement directly with you.",
   },
   {
-    question: "How do family and sibling discounts work?",
+    question: "How do family and sibling enrollments work?",
     answer:
-      "Families enrolling more than one learner receive 20% off the second student and up to 30% off the third and subsequent students across the weekly packages. Contact the academy on WhatsApp for an exact quote.",
+      "Families enrolling more than one learner can discuss a suitable family arrangement with the academy. The final fee is agreed after understanding the students' schedules and learning needs.",
   },
   {
-    question: "Can we change or pause our plan?",
+    question: "How do I discuss pricing?",
     answer:
-      "Yes. Plans are month-to-month and can be adjusted as your schedule changes. Advanced notice is required for timetable changes and make-up classes.",
-  },
-  {
-    question: "How do I pay the tuition fee?",
-    answer:
-      "Tuition is paid monthly by direct bank transfer or international remittance (such as Wise, Remitly or Western Union). After your 3-day free trial and plan selection, the academy will share verified payment details and country-specific instructions on WhatsApp.",
-  },
-  {
-    question: "What does the money-back guarantee cover?",
-    answer:
-      "If the classes are not the right fit within the first 14 days, contact the academy to discuss a refund under the guarantee. Any scheduled make-up or trial sessions are handled separately.",
+      "Use the contact form or WhatsApp to share your course interest, preferred schedule, and learning goals. The academy will guide you to a suitable plan and discuss fees with you.",
   },
 ];
 
@@ -141,9 +159,9 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
-        eyebrow="Transparent pricing"
-        title="Simple, honest monthly plans"
-        description="One-to-one Quran and Islamic classes with qualified teachers. No registration fees. No long-term contracts. Every plan begins with a complimentary 3-day trial and a 14-day money-back guarantee."
+        eyebrow="Flexible pricing"
+        title="Flexible Pricing — Tailored to Your Learning Needs"
+        description="Our pricing is designed to accommodate each student's individual learning requirements. Course fees are discussed and mutually agreed upon based on the selected course, class format, learning goals, and schedule."
         footer={
           <div className="flex flex-wrap gap-2.5">
             {heroPoints.map((point) => (
@@ -159,67 +177,74 @@ export default function PricingPage() {
         }
       >
         <Link
-          href="/free-trial"
+          href="/contact"
           className={cn(
             buttonVariants({ size: "lg" }),
             "bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90"
           )}
         >
-          Book a free trial <ArrowRight className="size-4" aria-hidden="true" />
+          Discuss Your Pricing <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
         <a
-          href="#plans"
+          href={whatsappUrl(
+            "Assalam-o-Alaikum! I would like to discuss a suitable learning plan and pricing at Quran & Sunnah Nexus Academy."
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
           className={cn(
             buttonVariants({ variant: "outline", size: "lg" }),
             "border-white/40 bg-white/5 text-white hover:bg-white/10 hover:text-white"
           )}
         >
-          View plans
+          <MessageCircle className="size-4" aria-hidden="true" />
+          WhatsApp the Academy
         </a>
       </PageHero>
 
       <section id="plans" className="container-qsna py-16 sm:py-20">
         <div className="mx-auto max-w-3xl text-center" data-reveal="up">
-          <p className="eyebrow">Choose your region</p>
+          <p className="eyebrow">Personalized plans</p>
           <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            Pricing by region
+            A pricing approach built around the student
           </h2>
           <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base">
-            Select your country to view monthly tuition in your local currency. Every
-            plan begins with a complimentary 3-day free trial with a qualified teacher.
+            Contact our academy to discuss a suitable learning plan and pricing. We keep the
+            process simple, respectful, and tailored to each learner.
           </p>
         </div>
 
+        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4" data-reveal="up">
+          {pricingHighlights.map(({ icon: Icon, title, description }) => (
+            <div key={title} className="surface h-full p-6">
+              <span className="flex size-11 items-center justify-center rounded-xl bg-brand-emerald/10 text-brand-emerald">
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 font-heading text-lg font-semibold text-foreground">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+            </div>
+          ))}
+        </div>
+
         <div
-          className="mt-9 flex flex-col gap-5 rounded-2xl border border-brand-emerald/20 bg-brand-emerald/5 p-6 md:flex-row md:items-center md:justify-between sm:p-7"
+          className="mt-10 flex flex-col gap-5 rounded-2xl border border-brand-gold/20 bg-[linear-gradient(135deg,rgba(23,76,58,0.05),rgba(201,162,74,0.10))] p-6 md:flex-row md:items-center md:justify-between sm:p-7"
           data-reveal="up"
         >
           <div className="flex items-start gap-4">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-emerald/10 text-brand-emerald">
-              <Users className="size-6" aria-hidden="true" />
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-brand-gold/30 bg-white/70 text-brand-emerald">
+              <span className="font-heading text-2xl font-semibold leading-none" aria-hidden="true">$</span>
             </span>
             <div>
               <h3 className="font-heading text-lg font-semibold text-foreground">
-                Family and sibling savings
+                Discuss fees with clarity and care
               </h3>
               <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
-                Enrolling two or more learners? Receive 20% off the second student and
-                up to 30% off the third and subsequent students across all weekly
-                packages.
+                The <span className="font-semibold text-brand-emerald">$</span> symbol is shown as a pricing guide only. Final fees are shared privately after consultation and agreed mutually before enrollment.
               </p>
             </div>
           </div>
-          <a
-            href={whatsappUrl(
-              "Assalam-o-Alaikum! I would like a family discount quote for Quran classes at Quran & Sunnah Nexus Academy."
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(buttonVariants({ size: "lg" }), "shrink-0")}
-          >
-            <WhatsAppIcon className="size-4" aria-hidden="true" />
-            Request family quote
-          </a>
+          <Link href="/contact" className={cn(buttonVariants({ size: "lg" }), "shrink-0")}>
+            Discuss Your Pricing
+          </Link>
         </div>
 
         <div className="mt-10" data-reveal="up">
@@ -230,28 +255,26 @@ export default function PricingPage() {
       <section className="border-y border-border bg-card/40 py-16 sm:py-20">
         <div className="container-qsna">
           <div className="mx-auto max-w-3xl text-center" data-reveal="up">
-            <p className="eyebrow">Every plan</p>
+            <p className="eyebrow">How it works</p>
             <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-              What every single plan includes
+              Simple consultation, clear agreement
             </h2>
             <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base">
-              A calm, structured learning experience with the same care and
-              accountability at every level.
+              We keep pricing respectful and transparent by discussing the right plan before confirming fees.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {inclusions.map(({ icon: Icon, title, description }) => (
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {consultationSteps.map(({ icon: Icon, title, description }, index) => (
               <div key={title} className="surface h-full p-6">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-brand-emerald/10 text-brand-emerald">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 font-heading text-lg font-semibold text-foreground">
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  {description}
-                </p>
+                <div className="flex items-center justify-between gap-4">
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-brand-emerald/10 text-brand-emerald">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="font-heading text-sm font-semibold text-brand-gold">0{index + 1}</span>
+                </div>
+                <h3 className="mt-5 font-heading text-lg font-semibold text-foreground">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
               </div>
             ))}
           </div>
@@ -260,18 +283,17 @@ export default function PricingPage() {
 
       <section className="container-qsna py-16 sm:py-20">
         <div className="mx-auto max-w-3xl text-center" data-reveal="up">
-          <p className="eyebrow">Tuition payment</p>
+          <p className="eyebrow">Every plan</p>
           <h2 className="mt-3 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            Simple, secure payment after your trial
+            What every learning plan includes
           </h2>
           <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base">
-            No payment is required for the 3-day free trial. After you choose a plan,
-            the academy shares verified payment details for your country.
+            A calm, structured learning experience with the same care and accountability at every level.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {paymentMethods.map(({ icon: Icon, title, description }) => (
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {inclusions.map(({ icon: Icon, title, description }) => (
             <div key={title} className="surface h-full p-6">
               <span className="flex size-11 items-center justify-center rounded-xl bg-brand-emerald/10 text-brand-emerald">
                 <Icon className="size-5" aria-hidden="true" />
@@ -279,24 +301,13 @@ export default function PricingPage() {
               <h3 className="mt-5 font-heading text-lg font-semibold text-foreground">
                 {title}
               </h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                {description}
-              </p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
             </div>
           ))}
         </div>
-
-        <div className="mt-6 rounded-2xl border border-brand-gold/20 bg-brand-gold/5 p-5 text-sm leading-6 text-muted-foreground" data-reveal="up">
-          <p>
-            <span className="font-semibold text-foreground">Accepted methods:</span>{" "}
-            Direct bank transfer (UK, USA, Canada, Australia, Europe &amp; Gulf) and
-            international remittance (Wise, Remitly, Western Union). Contact the
-            academy on WhatsApp for verified transfer details.
-          </p>
-        </div>
       </section>
 
-      <section className="container-qsna py-16 sm:py-20">
+      <section className="container-qsna py-4 sm:py-6">
         <div className="relative overflow-hidden rounded-3xl border border-brand-gold/30 bg-brand-emerald p-7 text-white shadow-[0_30px_80px_-50px_rgba(23,76,58,0.85)] sm:p-10 lg:p-12">
           <div className="geometric-panel absolute inset-0 opacity-25" aria-hidden="true" />
           <div className="relative grid gap-10 lg:grid-cols-[1.5fr_0.8fr] lg:items-center">
@@ -309,13 +320,11 @@ export default function PricingPage() {
                 Sponsor a student&apos;s Quran education
               </h2>
               <p className="mt-4 max-w-2xl text-sm leading-7 text-white/80 sm:text-base">
-                Help a learner who cannot afford classes to receive consistent,
-                one-to-one Quran instruction. Sponsorship enquiries are handled directly
-                with the academy so current student needs and allocations can be
-                confirmed.
+                Help a learner who cannot afford classes receive consistent, one-to-one Quran instruction.
+                Sponsorship arrangements are discussed directly with the academy so current student needs can be confirmed with care.
               </p>
               <ul className="mt-6 space-y-3 text-sm leading-6 text-white/85">
-                {sponsorPoints.map((point) => (
+                {["Supports tutor time and learning resources", "Progress updates can be shared where appropriate", "Support one student or discuss another arrangement"].map((point) => (
                   <li key={point} className="flex gap-3">
                     <Check className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
                     <span>{point}</span>
@@ -326,19 +335,17 @@ export default function PricingPage() {
 
             <div className="rounded-2xl border border-white/15 bg-white/5 p-6 text-center">
               <p className="text-xs font-semibold tracking-[0.16em] text-white/60 uppercase">
-                Suggested sponsorship
+                Sponsorship support
               </p>
-              <p className="mt-3 font-heading text-4xl font-semibold text-white">
-                $35
-                <span className="text-base font-normal text-white/60">/month</span>
-              </p>
-              <p className="mt-3 text-sm leading-6 text-white/70">
-                Local-currency options and current student cases can be confirmed on
-                WhatsApp.
+              <div className="mx-auto mt-4 flex size-16 items-center justify-center rounded-full border border-brand-gold/30 bg-brand-gold/10 text-brand-gold">
+                <span className="font-heading text-3xl font-semibold" aria-hidden="true">$</span>
+              </div>
+              <p className="mt-4 text-sm leading-6 text-white/75">
+                Discuss a sponsorship amount and suitable arrangement directly with the academy.
               </p>
               <a
                 href={whatsappUrl(
-                  "Assalam-o-Alaikum! I would like to sponsor a student's Quran education through Quran & Sunnah Nexus Academy. Please share the current cases and next steps."
+                  "Assalam-o-Alaikum! I would like to sponsor a student's Quran education through Quran & Sunnah Nexus Academy. Please share the current needs and suitable options."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -347,19 +354,19 @@ export default function PricingPage() {
                   "mt-6 w-full bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90"
                 )}
               >
-                <WhatsAppIcon className="size-4" aria-hidden="true" />
-                Sponsor on WhatsApp
+                <MessageCircle className="size-4" aria-hidden="true" />
+                Discuss Sponsorship
               </a>
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-white/55">
                 <ShieldCheck className="size-3.5" aria-hidden="true" />
-                Cancel or pause anytime
+                Details confirmed directly by the academy
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="container-qsna pb-16 sm:pb-20">
+      <section className="container-qsna pb-16 pt-10 sm:pb-20">
         <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
           <div data-reveal="left">
             <p className="eyebrow">Pricing questions</p>
@@ -367,20 +374,11 @@ export default function PricingPage() {
               Clear answers before you start
             </h2>
             <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base">
-              Still comparing options? The academy can confirm timings,
-              availability and family pricing before you book.
+              Still comparing options? The academy can confirm timings, availability, and a suitable learning plan before you commit.
             </p>
-            <a
-              href={whatsappUrl(
-                "Assalam-o-Alaikum! I have a question about the monthly plans and pricing at Quran & Sunnah Nexus Academy."
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants({ size: "lg" }), "mt-6")}
-            >
-              <WhatsAppIcon className="size-4" aria-hidden="true" />
-              Ask about pricing
-            </a>
+            <Link href="/contact" className={cn(buttonVariants({ size: "lg" }), "mt-6")}>
+              Discuss Your Pricing
+            </Link>
           </div>
 
           <div className="space-y-3" data-reveal="right">
@@ -396,9 +394,7 @@ export default function PricingPage() {
                     aria-hidden="true"
                   />
                 </summary>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                  {faq.answer}
-                </p>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">{faq.answer}</p>
               </details>
             ))}
           </div>
@@ -407,7 +403,7 @@ export default function PricingPage() {
 
       <CtaSection
         title="Start with a 3-day free trial"
-        description="Meet a qualified teacher, discuss your goals and experience one-to-one classes before choosing a monthly plan."
+        description="Meet a qualified teacher, discuss your goals, and choose a suitable learning plan with fees agreed after consultation."
       />
     </>
   );
