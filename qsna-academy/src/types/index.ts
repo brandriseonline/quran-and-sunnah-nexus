@@ -74,25 +74,6 @@ export type LearningPath = DemoRecord & {
   steps: LearningPathStep[];
 };
 
-export type TeacherDetailSection = {
-  title: string;
-  items: string[];
-};
-
-export type Teacher = {
-  slug: string;
-  name: string;
-  isPlaceholder?: boolean;
-  title: string;
-  image: string;
-  imageAlt: string;
-  experience?: string;
-  summary: string;
-  specializations: string[];
-  languages?: string[];
-  sections: TeacherDetailSection[];
-};
-
 export type Testimonial = DemoRecord & {
   id: string;
   quote: string;

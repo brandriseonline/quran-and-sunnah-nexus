@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -22,10 +21,8 @@ import {
   getCategoryById,
   getCourseBySlug,
   getCourseDetailBySlug,
-  getCourseTeacherSlug,
   getCourses,
   getCoursesByCategory,
-  getTeacherBySlug,
 } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -39,7 +36,6 @@ const pendingDetails = [
   "Duration, schedule and format",
   "Fees and enrolment details",
   "Syllabus and required materials",
-  "Assigned teacher",
 ];
 
 export async function generateStaticParams() {
@@ -62,17 +58,15 @@ export async function generateMetadata({ params }: CourseDetailProps): Promise<M
 
 export default async function CourseDetailPage({ params }: CourseDetailProps) {
   const { slug } = await params;
-  const [course, detail, teacherSlug] = await Promise.all([
+  const [course, detail] = await Promise.all([
     getCourseBySlug(slug),
     getCourseDetailBySlug(slug),
-    getCourseTeacherSlug(slug),
   ]);
   if (!course) notFound();
 
-  const [category, related, teacher] = await Promise.all([
+  const [category, related] = await Promise.all([
     getCategoryById(course.categoryId),
     getCoursesByCategory(course.categoryId),
-    teacherSlug ? getTeacherBySlug(teacherSlug) : Promise.resolve(undefined),
   ]);
   const relatedCourses = related.filter((item) => item.slug !== course.slug).slice(0, 3);
   const categoryName = category?.name ?? course.categoryId;
@@ -252,50 +246,10 @@ export default async function CourseDetailPage({ params }: CourseDetailProps) {
             </dl>
           </div>
 
-          {teacher && (
-            <div className="surface p-6">
-              <p className="eyebrow">Your instructor</p>
-              <div className="mt-4 flex items-center gap-4">
-                <Image
-                  src={teacher.image}
-                  alt={teacher.imageAlt}
-                  width={64}
-                  height={64}
-                  className="size-16 rounded-full border border-border object-cover"
-                />
-                <div>
-                  <h2 className="font-heading text-lg font-semibold">{teacher.name}</h2>
-                  <p className="mt-1 text-xs leading-5 text-muted-foreground">{teacher.title}</p>
-                </div>
-              </div>
-              <ul className="mt-4 space-y-2">
-                {teacher.specializations.slice(0, 3).map((item) => (
-                  <li key={item} className="flex gap-2 text-xs leading-5 text-muted-foreground">
-                    <span
-                      className="mt-2 size-1 shrink-0 rotate-45 bg-brand-gold"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href={`/teachers/${teacher.slug}`}
-                className={buttonVariants({
-                  variant: "outline",
-                  size: "sm",
-                  className: "mt-5 w-full",
-                })}
-              >
-                View teacher profile
-              </Link>
-            </div>
-          )}
-
           <div className="surface p-6">
             <h2 className="font-heading text-xl font-semibold">Ask about this course</h2>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Book a free trial or send an enquiry about the course, schedule or teacher preference.
+              Book a free trial or send an enquiry about the course, schedule or learning preference.
             </p>
             <Link href="/free-trial" className={buttonVariants({ size: "lg", className: "mt-5 w-full" })}>
               Open trial form

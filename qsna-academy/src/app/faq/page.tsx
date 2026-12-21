@@ -18,7 +18,7 @@ export default async function FaqPage() {
       <PageHero
         eyebrow="Questions"
         title="Frequently asked questions"
-        description="Clear answers about courses, teachers, trial classes, fees and how to start learning with the academy."
+        description="Clear answers about courses, faculty, trial classes, fees and how to start learning with the academy."
       />
       <section className="container-qsna py-14">
         <FaqList groups={groups} />

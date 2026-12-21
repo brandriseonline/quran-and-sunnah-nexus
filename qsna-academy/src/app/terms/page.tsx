@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata(
 const sections = [
   {
     title: "Website use",
-    text: "This website provides information about Quran & Sunnah Nexus Academy courses, teachers and learning options. Course, schedule and fee details are confirmed by the academy before enrolment.",
+    text: "This website provides information about Quran & Sunnah Nexus Academy courses, faculty and learning options. Course, schedule and fee details are confirmed by the academy before enrolment.",
   },
   {
     title: "Free trial and enrolment",

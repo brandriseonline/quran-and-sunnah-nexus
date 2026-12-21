@@ -55,7 +55,7 @@ export const navGroups: NavGroup[] = [
     href: "/about",
     items: [
       { href: "/about", label: "About Us", description: "Mission, approach and values." },
-      { href: "/teachers", label: "Faculty & Teachers", description: "Meet the teaching faculty." },
+      { href: "/teachers", label: "Our Faculty", description: "Learn about our qualified teaching faculty." },
       { href: "/how-it-works", label: "How It Works", description: "The learner journey." },
       { href: "/testimonials", label: "Student Reviews", description: "What students say." },
     ],

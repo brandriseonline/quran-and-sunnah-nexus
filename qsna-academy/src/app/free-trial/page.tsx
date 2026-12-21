@@ -16,7 +16,7 @@ const expectations = [
   {
     icon: Video,
     title: "Live one-to-one classes",
-    description: "Complimentary trial classes with a teacher to understand level, goals and learning style.",
+    description: "Complimentary trial classes with a qualified instructor to understand level, goals and learning style.",
   },
   {
     icon: Clock3,
