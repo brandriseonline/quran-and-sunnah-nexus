@@ -1,14 +1,21 @@
 import Link from "next/link";
-import { Camera, UsersRound, Play, MessageCircle } from "lucide-react";
+import { Camera, Music2, Play, UsersRound, X as XIcon } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const socialIcons = {
   Instagram: Camera,
-  TikTok: MessageCircle,
+  TikTok: Music2,
   Facebook: UsersRound,
   YouTube: Play,
+  X: XIcon,
 };
+
+const activeSocialClass =
+  "inline-flex size-11 items-center justify-center rounded-full border border-brand-gold/30 bg-brand-gold/10 text-brand-gold transition duration-200 hover:-translate-y-0.5 hover:border-brand-gold hover:bg-brand-gold hover:text-brand-charcoal hover:shadow-lg hover:shadow-brand-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/70";
+
+const pendingSocialClass =
+  "inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/30";
 
 const exploreLinks = [
   { href: "/courses", label: "Courses" },
@@ -90,7 +97,8 @@ export function Footer() {
             </li>
             <li>{siteConfig.contact.location}</li>
           </ul>
-          <div className="mt-5 flex flex-wrap gap-2">
+          <p className="mt-6 text-xs font-semibold tracking-[0.18em] text-white/50 uppercase">Follow QSNA</p>
+          <div className="mt-3 flex flex-wrap gap-2.5">
             {siteConfig.socials.map((social) => {
               const Icon = socialIcons[social.name];
               if (!social.url) {
@@ -98,9 +106,9 @@ export function Footer() {
                   <span
                     key={social.name}
                     title={`${social.name} URL pending`}
-                    className="inline-flex size-9 items-center justify-center rounded-lg border border-white/20 text-white/40"
+                    className={pendingSocialClass}
                   >
-                    <Icon className="size-4" aria-hidden="true" />
+                    <Icon className="size-5" aria-hidden="true" />
                     <span className="sr-only">{social.name} URL pending</span>
                   </span>
                 );
@@ -111,10 +119,10 @@ export function Footer() {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={social.name}
-                  className="inline-flex size-9 items-center justify-center rounded-lg border border-white/20 hover:bg-white/10"
+                  aria-label={`${social.name} (opens in a new tab)`}
+                  className={activeSocialClass}
                 >
-                  <Icon className="size-4" aria-hidden="true" />
+                  <Icon className="size-5" aria-hidden="true" />
                 </a>
               );
             })}

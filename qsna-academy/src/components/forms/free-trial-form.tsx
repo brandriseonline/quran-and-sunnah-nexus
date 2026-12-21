@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState, type FormEvent, type ReactNode } from "react";
-import { CheckCircle2, LockKeyhole, MessageCircle } from "lucide-react";
+import { CheckCircle2, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -16,57 +17,29 @@ type FreeTrialFormProps = {
 
 type FormState = {
   fullName: string;
-  email: string;
   phone: string;
-  nativeLanguage: string;
-  country: string;
   ageGroup: string;
-  studentCount: string;
   course: string;
-  tutorPreference: string;
-  guardianName: string;
-  guardianRelationship: string;
   preferredTime: string;
-  preferredDays: string[];
-  learningFormat: string;
-  message: string;
   privacyAcknowledged: boolean;
-  guardianConsent: boolean;
 };
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
 const initialState: FormState = {
   fullName: "",
-  email: "",
   phone: "",
-  nativeLanguage: "",
-  country: "",
   ageGroup: "",
-  studentCount: "",
   course: "",
-  tutorPreference: "",
-  guardianName: "",
-  guardianRelationship: "",
   preferredTime: "",
-  preferredDays: [],
-  learningFormat: "",
-  message: "",
   privacyAcknowledged: false,
-  guardianConsent: false,
 };
 
 const ageGroups = [
-  { value: "child", label: "Child (5–12)", requiresGuardian: true },
-  { value: "youth", label: "Youth (13–17)", requiresGuardian: true },
-  { value: "adult", label: "Adult (18+)", requiresGuardian: false },
+  { value: "child", label: "Child (5–12)" },
+  { value: "youth", label: "Youth (13–17)" },
+  { value: "adult", label: "Adult (18+)" },
 ];
-
-const dayOptions = ["Weekdays", "Weekends", "Flexible / any day"];
-
-function requiresGuardian(ageGroup: string) {
-  return ageGroups.some((group) => group.value === ageGroup && group.requiresGuardian);
-}
 
 function fieldClass(hasError?: boolean) {
   return cn(
@@ -81,7 +54,6 @@ function Field({
   error,
   hint,
   className,
-  required = true,
   children,
 }: {
   id: string;
@@ -89,13 +61,12 @@ function Field({
   error?: string;
   hint?: string;
   className?: string;
-  required?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className={className}>
       <Label htmlFor={id} className="text-sm font-medium text-foreground">
-        {label} {required && <span className="text-destructive">*</span>}
+        {label} <span className="text-destructive">*</span>
       </Label>
       {children}
       {hint && <p className="mt-1.5 text-xs leading-5 text-muted-foreground">{hint}</p>}
@@ -112,81 +83,36 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
   const [values, setValues] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
-  const guardianNeeded = requiresGuardian(values.ageGroup);
 
   function setField<K extends keyof FormState>(field: K, value: FormState[K]) {
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => {
       const next = { ...current };
       delete next[field];
-      if (field === "ageGroup" && !requiresGuardian(String(value))) {
-        delete next.guardianName;
-        delete next.guardianRelationship;
-        delete next.guardianConsent;
-      }
-      return next;
-    });
-  }
-
-  function toggleDay(day: string) {
-    setValues((current) => ({
-      ...current,
-      preferredDays: current.preferredDays.includes(day)
-        ? current.preferredDays.filter((item) => item !== day)
-        : [...current.preferredDays, day],
-    }));
-    setErrors((current) => {
-      const next = { ...current };
-      delete next.preferredDays;
       return next;
     });
   }
 
   function validate(current: FormState): FormErrors {
     const next: FormErrors = {};
-    const requiredText: Array<[keyof FormState, string]> = [
-      ["fullName", "Enter the learner's full name."],
-      ["email", "Enter an email address."],
-      ["phone", "Enter a WhatsApp or phone number."],
-      ["nativeLanguage", "Select a native language."],
-      ["ageGroup", "Select an age group."],
-      ["studentCount", "Select the number of students."],
-      ["course", "Select a course or general guidance."],
-      ["tutorPreference", "Select a tutor preference."],
-      ["preferredTime", "Select a preferred class time."],
-      ["learningFormat", "Select a learning format."],
-    ];
 
-    for (const [field, message] of requiredText) {
-      if (!String(current[field]).trim()) {
-        next[field] = message;
-      }
+    if (!current.fullName.trim()) {
+      next.fullName = "Enter the learner's full name.";
     }
-
-    if (current.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(current.email.trim())) {
-      next.email = "Enter a valid email address.";
-    }
-
-    if (current.phone.trim() && !/^\+?[0-9\s().-]{7,20}$/.test(current.phone.trim())) {
+    if (!current.phone.trim()) {
+      next.phone = "Enter a WhatsApp or phone number.";
+    } else if (!/^\+?[0-9\s().-]{7,20}$/.test(current.phone.trim())) {
       next.phone = "Enter a valid number, including the country code.";
     }
-
-    if (current.preferredDays.length === 0) {
-      next.preferredDays = "Choose at least one preferred day option.";
+    if (!current.ageGroup) {
+      next.ageGroup = "Select an age group.";
     }
-
-    if (requiresGuardian(current.ageGroup)) {
-      if (!current.guardianName.trim()) {
-        next.guardianName = "Enter the parent or guardian's full name.";
-      }
-      if (!current.guardianRelationship) {
-        next.guardianRelationship = "Select the relationship to the learner.";
-      }
-      if (!current.guardianConsent) {
-        next.guardianConsent = "Parent or guardian consent is required for under-18 learners.";
-      }
+    if (!current.course) {
+      next.course = "Select a course or general guidance.";
     }
-
+    if (!current.preferredTime) {
+      next.preferredTime = "Select a preferred class time.";
+    }
     if (!current.privacyAcknowledged) {
       next.privacyAcknowledged = "Please confirm you have read the privacy notice.";
     }
@@ -200,33 +126,17 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
       current.course === "guidance"
         ? "General guidance / scholar recommendation"
         : selectedCourse?.title ?? current.course;
-    const ageLabel = ageGroups.find((g) => g.value === current.ageGroup)?.label ?? current.ageGroup;
-    const lines = [
+    const ageLabel = ageGroups.find((group) => group.value === current.ageGroup)?.label ?? current.ageGroup;
+
+    return [
       "Assalam-o-Alaikum! I would like to book a 3-day free trial at Quran & Sunnah Nexus Academy.",
       "",
       `Name: ${current.fullName.trim()}`,
-      `Email: ${current.email.trim()}`,
       `WhatsApp/Phone: ${current.phone.trim()}`,
-      `Native language: ${current.nativeLanguage}`,
-    ];
-    if (current.country.trim()) lines.push(`Country: ${current.country.trim()}`);
-    lines.push(
       `Age group: ${ageLabel}`,
-      `Number of students: ${current.studentCount}`,
       `Course: ${course}`,
-      `Preferred tutor: ${current.tutorPreference}`,
       `Preferred time: ${current.preferredTime}`,
-      `Preferred days: ${current.preferredDays.join(", ")}`,
-      `Learning format: ${current.learningFormat}`,
-    );
-    if (requiresGuardian(current.ageGroup)) {
-      lines.push(`Guardian name: ${current.guardianName.trim()}`);
-      lines.push(`Guardian relationship: ${current.guardianRelationship}`);
-    }
-    if (current.message.trim()) {
-      lines.push("", "Notes:", current.message.trim());
-    }
-    return lines.join("\n");
+    ].join("\n");
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -268,7 +178,7 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild className="bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
             <a href={messageUrl} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="size-4" aria-hidden="true" /> Open WhatsApp message
+              <WhatsAppIcon className="size-4" aria-hidden="true" /> Open WhatsApp message
             </a>
           </Button>
           <Button variant="outline" onClick={resetDemo}>
@@ -280,13 +190,15 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-8">
+    <form onSubmit={handleSubmit} noValidate>
       <section data-reveal="up" className="rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold uppercase">Step 1 of 5</p>
-        <h2 className="mt-3 font-heading text-2xl font-semibold text-foreground">Personal information</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">How the academy could contact you about your 3-day trial.</p>
+        <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold uppercase">Free trial request</p>
+        <h2 className="mt-3 font-heading text-2xl font-semibold text-foreground">Request your 3-day trial</h2>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">
+          Only the essentials are needed to prepare your WhatsApp request.
+        </p>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
+        <div className="mt-7 grid gap-5 sm:grid-cols-2">
           <Field id="trial-fullName" label="Full name" error={errors.fullName}>
             <input
               id="trial-fullName"
@@ -300,25 +212,11 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
             />
           </Field>
 
-          <Field id="trial-email" label="Email address" error={errors.email}>
-            <input
-              id="trial-email"
-              type="email"
-              className={fieldClass(Boolean(errors.email))}
-              value={values.email}
-              onChange={(event) => setField("email", event.target.value)}
-              placeholder="name@example.com"
-              autoComplete="email"
-              aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? "trial-email-error" : undefined}
-            />
-          </Field>
-
           <Field
             id="trial-phone"
             label="WhatsApp / phone"
             error={errors.phone}
-            hint="Include the country code, for example +44 7700 900123."
+            hint="Include the country code, for example +92 323 1234567."
           >
             <input
               id="trial-phone"
@@ -333,48 +231,6 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
             />
           </Field>
 
-          <Field id="trial-nativeLanguage" label="Native language" error={errors.nativeLanguage}>
-            <select
-              id="trial-nativeLanguage"
-              className={fieldClass(Boolean(errors.nativeLanguage))}
-              value={values.nativeLanguage}
-              onChange={(event) => setField("nativeLanguage", event.target.value)}
-              aria-invalid={Boolean(errors.nativeLanguage)}
-              aria-describedby={errors.nativeLanguage ? "trial-nativeLanguage-error" : undefined}
-            >
-              <option value="">Select a language</option>
-              <option value="english">English</option>
-              <option value="arabic">Arabic</option>
-              <option value="urdu">Urdu</option>
-            </select>
-          </Field>
-
-          <Field
-            id="trial-country"
-            label="Country of residence"
-            required={false}
-            error={errors.country}
-            hint="Optional — helps show the regional class pages."
-            className="sm:col-span-2"
-          >
-            <input
-              id="trial-country"
-              className={fieldClass(Boolean(errors.country))}
-              value={values.country}
-              onChange={(event) => setField("country", event.target.value)}
-              placeholder="e.g. United Kingdom"
-              autoComplete="country-name"
-            />
-          </Field>
-        </div>
-      </section>
-
-      <section data-reveal="up" className="rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold uppercase">Step 2 of 5</p>
-        <h2 className="mt-3 font-heading text-2xl font-semibold text-foreground">Student information</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">A little context so the trial can be shaped around the learner.</p>
-
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
           <Field id="trial-ageGroup" label="Student age group" error={errors.ageGroup}>
             <select
               id="trial-ageGroup"
@@ -390,22 +246,6 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
                   {group.label}
                 </option>
               ))}
-            </select>
-          </Field>
-
-          <Field id="trial-studentCount" label="Number of students" error={errors.studentCount}>
-            <select
-              id="trial-studentCount"
-              className={fieldClass(Boolean(errors.studentCount))}
-              value={values.studentCount}
-              onChange={(event) => setField("studentCount", event.target.value)}
-              aria-invalid={Boolean(errors.studentCount)}
-              aria-describedby={errors.studentCount ? "trial-studentCount-error" : undefined}
-            >
-              <option value="">Select number</option>
-              <option value="1">1 student</option>
-              <option value="2">2 students</option>
-              <option value="3+">3 or more students</option>
             </select>
           </Field>
 
@@ -428,103 +268,7 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
             </select>
           </Field>
 
-          <Field id="trial-tutorPreference" label="Preferred tutor" error={errors.tutorPreference}>
-            <select
-              id="trial-tutorPreference"
-              className={fieldClass(Boolean(errors.tutorPreference))}
-              value={values.tutorPreference}
-              onChange={(event) => setField("tutorPreference", event.target.value)}
-              aria-invalid={Boolean(errors.tutorPreference)}
-              aria-describedby={errors.tutorPreference ? "trial-tutorPreference-error" : undefined}
-            >
-              <option value="">Select a preference</option>
-              <option value="male">Male tutor</option>
-              <option value="female">Female tutor</option>
-              <option value="no-preference">No preference</option>
-            </select>
-          </Field>
-        </div>
-      </section>
-
-      <section data-reveal="up" className="rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold uppercase">Step 3 of 5</p>
-        <h2 className="mt-3 font-heading text-2xl font-semibold text-foreground">Parent / guardian information</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Required only when the student is under 18.</p>
-
-        {guardianNeeded ? (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            <Field id="trial-guardianName" label="Guardian full name" error={errors.guardianName}>
-              <input
-                id="trial-guardianName"
-                className={fieldClass(Boolean(errors.guardianName))}
-                value={values.guardianName}
-                onChange={(event) => setField("guardianName", event.target.value)}
-                placeholder="Enter parent or guardian name"
-                aria-invalid={Boolean(errors.guardianName)}
-                aria-describedby={errors.guardianName ? "trial-guardianName-error" : undefined}
-              />
-            </Field>
-
-            <Field
-              id="trial-guardianRelationship"
-              label="Relationship to student"
-              error={errors.guardianRelationship}
-            >
-              <select
-                id="trial-guardianRelationship"
-                className={fieldClass(Boolean(errors.guardianRelationship))}
-                value={values.guardianRelationship}
-                onChange={(event) => setField("guardianRelationship", event.target.value)}
-                aria-invalid={Boolean(errors.guardianRelationship)}
-                aria-describedby={errors.guardianRelationship ? "trial-guardianRelationship-error" : undefined}
-              >
-                <option value="">Select relationship</option>
-                <option value="parent">Parent</option>
-                <option value="legal-guardian">Legal guardian</option>
-                <option value="other-adult">Other adult family member</option>
-              </select>
-            </Field>
-
-            <div className="sm:col-span-2">
-              <div className="flex gap-3 rounded-xl border border-border bg-background/60 p-4">
-                <input
-                  id="trial-guardianConsent"
-                  type="checkbox"
-                  checked={values.guardianConsent}
-                  onChange={(event) => setField("guardianConsent", event.target.checked)}
-                  className="mt-1 size-4 shrink-0 accent-brand-emerald"
-                  aria-invalid={Boolean(errors.guardianConsent)}
-                  aria-describedby={errors.guardianConsent ? "trial-guardianConsent-error" : undefined}
-                />
-                <Label htmlFor="trial-guardianConsent" className="cursor-pointer text-sm leading-6 font-normal text-foreground">
-                  I am the parent, guardian or authorised adult, and I consent to the academy contacting me about this
-                  under-18 learner. <span className="text-destructive">*</span>
-                </Label>
-              </div>
-              {errors.guardianConsent && (
-                <p id="trial-guardianConsent-error" role="alert" className="mt-1.5 text-sm text-destructive">
-                  {errors.guardianConsent}
-                </p>
-              )}
-              <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                Child details are only used to prepare the WhatsApp message on this device.
-              </p>
-            </div>
-          </div>
-        ) : (
-          <p className="mt-6 rounded-xl border border-dashed border-border bg-background/40 p-5 text-sm leading-6 text-muted-foreground">
-            Select an under-18 age group to show guardian details and consent.
-          </p>
-        )}
-      </section>
-
-      <section data-reveal="up" className="rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold uppercase">Step 4 of 5</p>
-        <h2 className="mt-3 font-heading text-2xl font-semibold text-foreground">Class preferences</h2>
-        <p className="mt-2 text-sm leading-6 text-muted-foreground">Helpful guidance for discussing a suitable trial time.</p>
-
-        <div className="mt-8 grid gap-6 sm:grid-cols-2">
-          <Field id="trial-preferredTime" label="Preferred class time" error={errors.preferredTime}>
+          <Field id="trial-preferredTime" label="Preferred class time" className="sm:col-span-2" error={errors.preferredTime}>
             <select
               id="trial-preferredTime"
               className={fieldClass(Boolean(errors.preferredTime))}
@@ -540,74 +284,7 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
               <option value="flexible">Flexible / any time</option>
             </select>
           </Field>
-
-          <Field id="trial-learningFormat" label="Learning format" error={errors.learningFormat}>
-            <select
-              id="trial-learningFormat"
-              className={fieldClass(Boolean(errors.learningFormat))}
-              value={values.learningFormat}
-              onChange={(event) => setField("learningFormat", event.target.value)}
-              aria-invalid={Boolean(errors.learningFormat)}
-              aria-describedby={errors.learningFormat ? "trial-learningFormat-error" : undefined}
-            >
-              <option value="">Select a format</option>
-              <option value="one-to-one">One-to-one</option>
-              <option value="group">Group (where available)</option>
-              <option value="no-preference">No preference</option>
-            </select>
-          </Field>
-
-          <fieldset
-            id="trial-preferredDays"
-            className="sm:col-span-2"
-            aria-invalid={Boolean(errors.preferredDays)}
-            aria-describedby={errors.preferredDays ? "trial-preferredDays-error" : undefined}
-          >
-            <legend className="text-sm font-medium text-foreground">
-              Preferred days <span className="text-destructive">*</span>
-            </legend>
-            <div className="mt-2 flex flex-wrap gap-3">
-              {dayOptions.map((day) => (
-                <label
-                  key={day}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 text-sm text-foreground hover:border-brand-emerald/60"
-                >
-                  <input
-                    type="checkbox"
-                    checked={values.preferredDays.includes(day)}
-                    onChange={() => toggleDay(day)}
-                    className="size-4 accent-brand-emerald"
-                  />
-                  {day}
-                </label>
-              ))}
-            </div>
-            {errors.preferredDays && (
-              <p id="trial-preferredDays-error" role="alert" className="mt-1.5 text-sm text-destructive">
-                {errors.preferredDays}
-              </p>
-            )}
-          </fieldset>
-
-          <div className="sm:col-span-2">
-            <Label htmlFor="trial-message" className="text-sm font-medium text-foreground">
-              Message or previous learning experience <span className="text-muted-foreground">(optional)</span>
-            </Label>
-            <textarea
-              id="trial-message"
-              rows={5}
-              className={cn(fieldClass(false), "h-auto py-3")}
-              value={values.message}
-              onChange={(event) => setField("message", event.target.value)}
-              placeholder="Tell us anything that would help prepare the 3-day trial."
-            />
-          </div>
         </div>
-      </section>
-
-      <section data-reveal="up" className="rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold uppercase">Step 5 of 5</p>
-        <h2 className="mt-3 font-heading text-2xl font-semibold text-foreground">Confirmation</h2>
 
         <div className="mt-6 flex gap-3 rounded-xl border border-border bg-background/60 p-4">
           <input
@@ -634,7 +311,7 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
           </p>
         )}
 
-        <div className="mt-8 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-start gap-2 text-xs leading-5 text-muted-foreground">
             <LockKeyhole className="mt-0.5 size-4 shrink-0 text-brand-emerald" aria-hidden="true" />
             Your details are checked on this page, then WhatsApp opens with your request ready to send to {siteConfig.whatsapp.displayNumber}.

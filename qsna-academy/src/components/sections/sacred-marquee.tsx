@@ -47,7 +47,7 @@ export function SacredMarquee({
               dir="rtl"
               lang="ar"
               className={`font-arabic leading-loose text-white ${
-                compact ? "text-2xl sm:text-3xl" : "text-4xl sm:text-5xl lg:text-6xl"
+                compact ? "text-lg sm:text-2xl" : "text-4xl sm:text-5xl lg:text-6xl"
               }`}
             >
               {hadith.arabic}

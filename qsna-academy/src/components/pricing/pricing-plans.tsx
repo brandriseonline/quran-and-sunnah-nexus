@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useRef, useState, type KeyboardEvent } from "react";
-import { Check, MessageCircle, Sparkles, Users } from "lucide-react";
+import { Check, Sparkles, Users } from "lucide-react";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { pricingRegions } from "@/data/pricing";
 import { whatsappUrl } from "@/lib/whatsapp";
 
@@ -161,7 +162,7 @@ export function PricingPlans() {
                     rel="noopener noreferrer"
                     className={cn(buttonVariants({ size: "lg" }), "w-full")}
                   >
-                    <MessageCircle className="size-4" aria-hidden="true" />
+                    <WhatsAppIcon className="size-4" aria-hidden="true" />
                     Inquire on WhatsApp
                   </a>
                   <Link

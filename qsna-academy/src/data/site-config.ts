@@ -13,13 +13,14 @@ export const siteConfig: SiteConfig = {
       "Assalam-o-Alaikum! I am interested in Quran & Sunnah Nexus Academy courses. Please share more information.",
   },
   socials: [
-    { name: "Instagram", url: null },
-    { name: "TikTok", url: null },
-    { name: "Facebook", url: null },
+    { name: "Instagram", url: "https://www.instagram.com/qsnexusacademy/" },
+    { name: "TikTok", url: "https://www.tiktok.com/@qsnexusacademy0" },
+    { name: "Facebook", url: "https://www.facebook.com/qsnexusacademy/" },
+    { name: "X", url: "https://x.com/qsnexusacademy" },
     { name: "YouTube", url: null },
   ],
   contact: {
-    email: "quransunnahnexusacademy@gmail.com",
+    email: "qsnaacademy@gmail.com",
     location: "Online worldwide",
   },
 };

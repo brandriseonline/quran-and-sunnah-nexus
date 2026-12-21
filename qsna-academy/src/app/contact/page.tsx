@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Clock3, Globe2, MessageCircle } from "lucide-react";
+import { ArrowRight, Clock3, Globe2 } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
 import { ContactForm } from "@/components/forms/contact-form";
 import { buttonVariants } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { siteConfig } from "@/data/site-config";
 import { getCourses } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
@@ -34,7 +35,7 @@ export default async function ContactPage() {
             "bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90"
           )}
         >
-          <MessageCircle className="size-4" aria-hidden="true" /> Chat on WhatsApp
+          <WhatsAppIcon className="size-4" aria-hidden="true" /> Chat on WhatsApp
         </a>
         <Link
           href="/free-trial"
@@ -66,7 +67,7 @@ export default async function ContactPage() {
               <div className="surface p-5">
                 <div className="flex gap-4">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-emerald/10 text-brand-emerald">
-                    <MessageCircle className="size-5" aria-hidden="true" />
+                    <WhatsAppIcon className="size-5" aria-hidden="true" />
                   </span>
                   <div>
                     <h3 className="font-heading text-base font-semibold text-foreground">

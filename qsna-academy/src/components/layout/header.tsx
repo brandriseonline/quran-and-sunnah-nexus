@@ -14,15 +14,17 @@ import {
   Info,
   Library,
   ListChecks,
+  Mail,
   Menu,
-  MessageCircle,
   Newspaper,
+  Phone,
   Star,
   X,
   type LucideIcon,
 } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { directNavLinks, navGroups, trialNavLink } from "@/data/navigation";
 import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/utils";
@@ -185,6 +187,25 @@ export function Header() {
             </Link>
           ))}
 
+          <div className="ml-2 hidden items-center gap-3 border-l border-border pl-4 2xl:flex">
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-brand-emerald"
+            >
+              <Phone className="size-3.5" aria-hidden="true" />
+              <span>{siteConfig.whatsapp.displayNumber}</span>
+            </a>
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-brand-emerald"
+            >
+              <Mail className="size-3.5" aria-hidden="true" />
+              <span>{siteConfig.contact.email}</span>
+            </a>
+          </div>
+
           <Button asChild size="sm" className="ml-2 bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
             <Link href={trialNavLink.href}>
               {trialNavLink.label} <ArrowRight className="size-4" aria-hidden="true" />
@@ -200,7 +221,7 @@ export function Header() {
             aria-label="Ask QSNA on WhatsApp"
             className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-brand-emerald/10 hover:text-brand-emerald"
           >
-            <MessageCircle className="size-5" aria-hidden="true" />
+            <WhatsAppIcon className="size-5" aria-hidden="true" />
           </a>
           <button
             type="button"
@@ -284,6 +305,25 @@ export function Header() {
                   </Link>
                 </li>
               ))}
+
+              <li className="space-y-2 border-t border-border/70 pt-4">
+                <a
+                  href={whatsappUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-brand-emerald"
+                >
+                  <Phone className="size-4" aria-hidden="true" />
+                  <span>{siteConfig.whatsapp.displayNumber}</span>
+                </a>
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-brand-emerald"
+                >
+                  <Mail className="size-4" aria-hidden="true" />
+                  <span>{siteConfig.contact.email}</span>
+                </a>
+              </li>
 
               <li className="pt-2">
                 <Button asChild className="w-full bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
