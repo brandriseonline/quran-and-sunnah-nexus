@@ -36,7 +36,7 @@ export default function TermsPage() {
       <PageHero
         eyebrow="Legal"
         title="Terms"
-        description="Initial terms for using the QSNA website, booking a trial and paying tuition fees."
+        description="Initial terms for using the QSNA website, booking a trial, and confirming learning arrangements."
       />
       <section className="container-qsna py-14">
         <div className="mx-auto max-w-3xl space-y-8">
