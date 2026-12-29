@@ -1,6 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { useI18n } from "@/i18n/client";
+
+import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { CheckCircle2, LoaderCircle, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -105,6 +107,7 @@ function Field({
 }
 
 export function ContactForm({ courses }: ContactFormProps) {
+  const { t } = useI18n();
   const [values, setValues] = useState<ContactFormState>(initialState);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submitted, setSubmitted] = useState(false);
@@ -123,15 +126,15 @@ export function ContactForm({ courses }: ContactFormProps) {
   function validate(current: ContactFormState): ContactFormErrors {
     const next: ContactFormErrors = {};
 
-    if (!current.fullName.trim()) next.fullName = "Enter your full name.";
-    if (!current.email.trim()) next.email = "Enter an email address.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(current.email.trim())) next.email = "Enter a valid email address.";
-    if (current.phone.trim() && !/^\+?[0-9\s().-]{7,20}$/.test(current.phone.trim())) next.phone = "Enter a valid number, including the country code.";
-    if (!current.nativeLanguage) next.nativeLanguage = "Select your native language.";
-    if (!current.subject) next.subject = "Select a subject for your enquiry.";
-    if (!current.contactMethod) next.contactMethod = "Select how you would prefer to be contacted.";
-    if (!current.message.trim()) next.message = "Write a short message so the academy can help.";
-    if (!current.privacyAcknowledged) next.privacyAcknowledged = "Please confirm you have read the privacy policy.";
+    if (!current.fullName.trim()) next.fullName = t("Enter your full name.");
+    if (!current.email.trim()) next.email = t("Enter an email address.");
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(current.email.trim())) next.email = t("Enter a valid email address.");
+    if (current.phone.trim() && !/^\+?[0-9\s().-]{7,20}$/.test(current.phone.trim())) next.phone = t("Enter a valid number, including the country code.");
+    if (!current.nativeLanguage) next.nativeLanguage = t("Select your native language.");
+    if (!current.subject) next.subject = t("Select a subject for your enquiry.");
+    if (!current.contactMethod) next.contactMethod = t("Select how you would prefer to be contacted.");
+    if (!current.message.trim()) next.message = t("Write a short message so the academy can help.");
+    if (!current.privacyAcknowledged) next.privacyAcknowledged = t("Please confirm you have read the privacy policy.");
 
     return next;
   }
@@ -202,14 +205,14 @@ export function ContactForm({ courses }: ContactFormProps) {
       if (!response.ok || !result?.ok) {
         setErrors({
           ...(result?.errors ?? {}),
-          form: result?.error ?? "We could not send your enquiry right now. Please try again.",
+          form: t(result?.error ?? "We could not send your enquiry right now. Please try again."),
         });
         return;
       }
 
       setSubmitted(true);
     } catch {
-      setErrors({ form: "We could not send your enquiry right now. Please check your connection and try again." });
+      setErrors({ form: t("We could not send your enquiry right now. Please check your connection and try again.") });
     } finally {
       setIsSubmitting(false);
     }
@@ -231,18 +234,18 @@ export function ContactForm({ courses }: ContactFormProps) {
         <span className="flex size-12 items-center justify-center rounded-full bg-brand-emerald/10 text-brand-emerald">
           <CheckCircle2 className="size-6" aria-hidden="true" />
         </span>
-        <h2 className="mt-6 font-heading text-3xl font-semibold text-foreground">Enquiry submitted successfully</h2>
+        <h2 className="mt-6 font-heading text-3xl font-semibold text-foreground">{t("Enquiry submitted successfully")}</h2>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-          Your enquiry has been submitted successfully. Our academy team will review your request and contact you soon.
+          {t("Your enquiry has been submitted successfully. Our academy team will review your request and contact you soon.")}
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild variant="outline">
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon className="size-4" aria-hidden="true" /> Message on WhatsApp
+              <WhatsAppIcon className="size-4" aria-hidden="true" /> {t("Message on WhatsApp")}
             </a>
           </Button>
           <Button onClick={resetForm} className="bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
-            Send another enquiry
+            {t("Send another enquiry")}
           </Button>
         </div>
       </div>
@@ -259,20 +262,19 @@ export function ContactForm({ courses }: ContactFormProps) {
     >
       <div className="border-b border-white/10 bg-brand-emerald p-6 text-white sm:p-8">
         <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold uppercase">
-          Send a message
+          {t("Send a message")}
         </p>
         <h2 className="mt-3 font-heading text-2xl font-semibold text-white sm:text-3xl">
-          Tell us how we can help
+          {t("Tell us how we can help")}
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-white/75">
-          Share a few details about your question, course or preferred schedule. Fields
-          marked with an asterisk are required.
+          {t("Share a few details about your question, course or preferred schedule. Fields marked with an asterisk are required.")}
         </p>
       </div>
 
       <div className="p-6 sm:p-8">
         <div className="hidden" aria-hidden="true">
-          <label htmlFor="contact-website">Website</label>
+          <label htmlFor="contact-website">{t("Website")}</label>
           <input
             id="contact-website"
             tabIndex={-1}
@@ -288,19 +290,19 @@ export function ContactForm({ courses }: ContactFormProps) {
               1
             </span>
             <div>
-              <h3 className="font-heading text-lg font-semibold text-foreground">Your details</h3>
-              <p className="text-xs text-muted-foreground">So the academy knows who to reply to.</p>
+              <h3 className="font-heading text-lg font-semibold text-foreground">{t("Your details")}</h3>
+              <p className="text-xs text-muted-foreground">{t("So the academy knows who to reply to.")}</p>
             </div>
           </div>
 
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            <Field id="contact-fullName" label="Full name" error={errors.fullName}>
+            <Field id="contact-fullName" label={t("Full name")} error={errors.fullName}>
               <input
                 id="contact-fullName"
                 className={fieldClass(Boolean(errors.fullName))}
                 value={values.fullName}
                 onChange={(event) => setField("fullName", event.target.value)}
-                placeholder="Your complete name"
+                placeholder={t("Your complete name")}
                 autoComplete="name"
                 maxLength={120}
                 disabled={isSubmitting}
@@ -309,7 +311,7 @@ export function ContactForm({ courses }: ContactFormProps) {
               />
             </Field>
 
-            <Field id="contact-email" label="Email address" error={errors.email}>
+            <Field id="contact-email" label={t("Email address")} error={errors.email}>
               <input
                 id="contact-email"
                 type="email"
@@ -327,10 +329,10 @@ export function ContactForm({ courses }: ContactFormProps) {
 
             <Field
               id="contact-phone"
-              label="WhatsApp / phone"
+              label={t("WhatsApp / phone")}
               required={false}
               error={errors.phone}
-              hint="Optional, but useful for scheduling."
+              hint={t("Optional, but useful for scheduling.")}
             >
               <input
                 id="contact-phone"
@@ -347,7 +349,7 @@ export function ContactForm({ courses }: ContactFormProps) {
               />
             </Field>
 
-            <Field id="contact-nativeLanguage" label="Native language" error={errors.nativeLanguage}>
+            <Field id="contact-nativeLanguage" label={t("Native language")} error={errors.nativeLanguage}>
               <select
                 id="contact-nativeLanguage"
                 className={fieldClass(Boolean(errors.nativeLanguage))}
@@ -357,10 +359,10 @@ export function ContactForm({ courses }: ContactFormProps) {
                 aria-invalid={Boolean(errors.nativeLanguage)}
                 aria-describedby={errors.nativeLanguage ? "contact-nativeLanguage-error" : undefined}
               >
-                <option value="">Select your native language</option>
+                <option value="">{t("Select your native language")}</option>
                 {nativeLanguages.map((language) => (
-                  <option key={language} value={language}>
-                    {language}
+                  <option key={t(language)} value={t(language)}>
+                    {t(language)}
                   </option>
                 ))}
               </select>
@@ -368,17 +370,17 @@ export function ContactForm({ courses }: ContactFormProps) {
 
             <Field
               id="contact-country"
-              label="Country of residence"
+              label={t("Country of residence")}
               required={false}
               error={errors.country}
-              hint="Helps the academy suggest suitable class times."
+              hint={t("Helps the academy suggest suitable class times.")}
             >
               <input
                 id="contact-country"
                 className={fieldClass(Boolean(errors.country))}
                 value={values.country}
                 onChange={(event) => setField("country", event.target.value)}
-                placeholder="e.g. United Kingdom"
+                placeholder={t("e.g. United Kingdom")}
                 autoComplete="country-name"
                 maxLength={120}
                 disabled={isSubmitting}
@@ -395,13 +397,13 @@ export function ContactForm({ courses }: ContactFormProps) {
               2
             </span>
             <div>
-              <h3 className="font-heading text-lg font-semibold text-foreground">Your enquiry</h3>
-              <p className="text-xs text-muted-foreground">Tell us what you would like to know.</p>
+              <h3 className="font-heading text-lg font-semibold text-foreground">{t("Your enquiry")}</h3>
+              <p className="text-xs text-muted-foreground">{t("Tell us what you would like to know.")}</p>
             </div>
           </div>
 
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            <Field id="contact-subject" label="Subject" error={errors.subject}>
+            <Field id="contact-subject" label={t("Subject")} error={errors.subject}>
               <select
                 id="contact-subject"
                 className={fieldClass(Boolean(errors.subject))}
@@ -411,16 +413,16 @@ export function ContactForm({ courses }: ContactFormProps) {
                 aria-invalid={Boolean(errors.subject)}
                 aria-describedby={errors.subject ? "contact-subject-error" : undefined}
               >
-                <option value="">Select a subject</option>
+                <option value="">{t("Select a subject")}</option>
                 {subjects.map((subject) => (
-                  <option key={subject} value={subject}>
-                    {subject}
+                  <option key={t(subject)} value={t(subject)}>
+                    {t(subject)}
                   </option>
                 ))}
               </select>
             </Field>
 
-            <Field id="contact-course" label="Course or area" required={false} error={errors.course}>
+            <Field id="contact-course" label={t("Course or area")} required={false} error={errors.course}>
               <select
                 id="contact-course"
                 className={fieldClass(Boolean(errors.course))}
@@ -428,7 +430,7 @@ export function ContactForm({ courses }: ContactFormProps) {
                 onChange={(event) => setField("course", event.target.value)}
                 disabled={isSubmitting}
               >
-                <option value="">General guidance / not sure</option>
+                <option value="">{t("General guidance / not sure")}</option>
                 {courses.map((course) => (
                   <option key={course.id} value={course.id}>
                     {course.title}
@@ -437,11 +439,11 @@ export function ContactForm({ courses }: ContactFormProps) {
               </select>
             </Field>
 
-            <Field id="contact-contactMethod" label="Preferred contact method" error={errors.contactMethod} className="sm:col-span-2">
+            <Field id="contact-contactMethod" label={t("Preferred contact method")} error={errors.contactMethod} className="sm:col-span-2">
               <div className="mt-2 grid gap-2 sm:grid-cols-3">
                 {contactMethods.map((method) => (
                   <label
-                    key={method}
+                    key={t(method)}
                     className={cn(
                       "flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition-colors",
                       values.contactMethod === method
@@ -453,13 +455,13 @@ export function ContactForm({ courses }: ContactFormProps) {
                       id={method === contactMethods[0] ? "contact-contactMethod" : undefined}
                       type="radio"
                       name="contactMethod"
-                      value={method}
+                      value={t(method)}
                       checked={values.contactMethod === method}
                       onChange={(event) => setField("contactMethod", event.target.value)}
                       disabled={isSubmitting}
                       className="size-4 accent-brand-emerald"
                     />
-                    {method}
+                    {t(method)}
                   </label>
                 ))}
               </div>
@@ -470,14 +472,14 @@ export function ContactForm({ courses }: ContactFormProps) {
               )}
             </Field>
 
-            <Field id="contact-message" label="Your message" error={errors.message} className="sm:col-span-2">
+            <Field id="contact-message" label={t("Your message")} error={errors.message} className="sm:col-span-2">
               <textarea
                 id="contact-message"
                 rows={6}
                 className={cn(fieldClass(Boolean(errors.message)), "h-auto py-3")}
                 value={values.message}
                 onChange={(event) => setField("message", event.target.value)}
-                placeholder="Tell us about your goals, preferred timings or any question you have."
+                placeholder={t("Tell us about your goals, preferred timings or any question you have.")}
                 maxLength={4000}
                 disabled={isSubmitting}
                 aria-invalid={Boolean(errors.message)}
@@ -503,11 +505,11 @@ export function ContactForm({ courses }: ContactFormProps) {
               aria-describedby={errors.privacyAcknowledged ? "contact-privacyAcknowledged-error" : undefined}
             />
             <span>
-              I have read the{" "}
+              {t("I have read the")}{" "}
               <Link href="/privacy-policy" className="font-medium text-brand-emerald underline underline-offset-4">
-                privacy policy
+                {t("privacy policy")}
               </Link>{" "}
-              and understand how my details would be used for this enquiry.
+              {t("and understand how my details would be used for this enquiry.")}
             </span>
           </label>
           {errors.privacyAcknowledged && (
@@ -520,7 +522,7 @@ export function ContactForm({ courses }: ContactFormProps) {
             <div role="alert" className="mt-5 rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm leading-6 text-destructive">
               <p>{errors.form}</p>
               <a href={buildWhatsAppFallback(values)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-medium underline underline-offset-4">
-                <WhatsAppIcon className="size-4" aria-hidden="true" /> Contact us on WhatsApp instead
+                <WhatsAppIcon className="size-4" aria-hidden="true" /> {t("Contact us on WhatsApp instead")}
               </a>
             </div>
           )}
@@ -532,10 +534,10 @@ export function ContactForm({ courses }: ContactFormProps) {
             className="mt-6 w-full bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90 disabled:opacity-60"
           >
             {isSubmitting ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
-            {isSubmitting ? "Sending..." : "Send message"}
+            {isSubmitting ? t("Sending...") : t("Send message")}
           </Button>
           <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">
-            Your message is submitted securely to the academy team.
+            {t("Your message is submitted securely to the academy team.")}
           </p>
         </div>
       </div>

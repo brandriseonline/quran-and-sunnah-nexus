@@ -1,6 +1,9 @@
-import Link from "next/link";
+"use client";
+
+import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { useI18n } from "@/i18n/client";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 type CtaSectionProps = {
@@ -9,6 +12,8 @@ type CtaSectionProps = {
 };
 
 export function CtaSection({ title, description }: CtaSectionProps) {
+  const { t } = useI18n();
+
   return (
     <section className="container-qsna py-16">
       <div className="surface relative overflow-hidden p-8 sm:p-12">
@@ -18,7 +23,7 @@ export function CtaSection({ title, description }: CtaSectionProps) {
           <p className="mt-3 text-sm leading-6 text-muted-foreground sm:text-base">{description}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/free-trial" className={buttonVariants({ size: "lg" })}>
-              Request a free trial <ArrowRight className="size-4" aria-hidden="true" />
+              {t("common.bookFreeTrial")} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
             <a
               href={whatsappUrl()}
@@ -26,7 +31,7 @@ export function CtaSection({ title, description }: CtaSectionProps) {
               rel="noopener noreferrer"
               className={buttonVariants({ variant: "outline", size: "lg" })}
             >
-              Ask on WhatsApp
+              {t("common.whatsappUs")}
             </a>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import type { SacredText } from "@/types";
 import { SacredMarquee } from "@/components/sections/sacred-marquee";
+import { getCurrentLocale } from "@/i18n/server";
 
 type HeroHadithProps = {
   hadith: SacredText;
@@ -7,7 +8,8 @@ type HeroHadithProps = {
   bare?: boolean;
 };
 
-export function HeroHadith({ hadith, compact = false, bare = false }: HeroHadithProps) {
+export async function HeroHadith({ hadith, compact = false, bare = false }: HeroHadithProps) {
+  const locale = await getCurrentLocale();
   if (bare) {
     return <SacredMarquee hadith={hadith} size={compact ? "compact" : "default"} align="right" />;
   }
@@ -33,7 +35,7 @@ export function HeroHadith({ hadith, compact = false, bare = false }: HeroHadith
         className={compact ? "mt-2" : "mt-5"}
       />
       <p
-        lang="en"
+        lang={locale}
         className={`mx-auto text-center text-white/90 ${
           compact
             ? "mt-2 max-w-3xl text-xs leading-5 sm:text-sm"
