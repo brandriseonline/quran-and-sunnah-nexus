@@ -25,8 +25,8 @@ export function LanguageSwitcher({
         value={locale}
         onChange={(e) => router.push(localizedHref(e.target.value as Locale, pathname))}
         className={cn(
-          "rounded-md border border-border bg-background px-2 py-1.5 text-sm font-medium text-foreground shadow-xs outline-none transition focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/20",
-          compact ? "min-w-0" : "min-w-[112px]"
+          "rounded-md border border-border bg-background px-1.5 py-1 text-[13px] font-medium text-foreground shadow-xs outline-none transition focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/20",
+          compact ? "min-w-0" : "min-w-[96px]"
         )}
         aria-label={t("language.switcherLabel")}
       >

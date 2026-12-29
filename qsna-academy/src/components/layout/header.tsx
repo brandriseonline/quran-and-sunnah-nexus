@@ -141,9 +141,9 @@ export function Header() {
       className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur"
       onClick={handleNavigation}
     >
-      <div ref={navRef} className="container-qsna flex min-h-16 items-center justify-between gap-4">
-        <LocaleLink href="/" className="flex shrink-0 items-center gap-3" aria-label={t("header.homeAria")}>
-          <BrandLogo className="size-10 shrink-0 sm:size-11" />
+      <div ref={navRef} className="container-qsna flex min-h-16 items-center justify-between gap-2">
+        <LocaleLink href="/" className="flex shrink-0 items-center gap-2" aria-label={t("header.homeAria")}>
+          <BrandLogo className="size-10 shrink-0" />
           <span className="hidden sm:block">
             <span className="block font-heading text-[15px] font-semibold leading-tight tracking-tight text-foreground">
               Quran &amp; Sunnah Nexus
@@ -154,7 +154,7 @@ export function Header() {
           </span>
         </LocaleLink>
 
-        <nav aria-label={t("header.mainNav")} className="hidden items-center gap-1 xl:flex">
+        <nav aria-label={t("header.mainNav")} className="hidden items-center gap-0.5 xl:flex">
           {navGroups.map((group) => {
             const isOpen = openGroup === group.id;
             const isGlobalClasses = group.id === "global-classes";
@@ -171,7 +171,7 @@ export function Header() {
                   <LocaleLink
                     href={group.href}
                     className={cn(
-                      "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
+                      "rounded-md px-2 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground",
                       groupActive && "text-brand-emerald"
                     )}
                   >
@@ -183,9 +183,9 @@ export function Header() {
                     aria-expanded={isOpen}
                     aria-controls={`nav-panel-${group.id}`}
                     onClick={() => setOpenGroup(isOpen ? null : group.id)}
-                    className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-brand-emerald/10 hover:text-brand-emerald"
+                    className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-brand-emerald/10 hover:text-brand-emerald"
                   >
-                    <ChevronDown className={cn("size-4 transition-transform", isOpen && "rotate-180")} aria-hidden="true" />
+                    <ChevronDown className={cn("size-3.5 transition-transform", isOpen && "rotate-180")} aria-hidden="true" />
                   </button>
                 </div>
 
@@ -242,27 +242,27 @@ export function Header() {
             </LocaleLink>
           ))}
 
-          <div className="ms-2 hidden items-center gap-3 border-s border-border ps-4 2xl:flex">
+          <div className="ms-1 hidden items-center gap-2 border-s border-border ps-3 2xl:flex">
             <a
               href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-brand-emerald"
+              className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-brand-emerald"
             >
-              <Phone className="size-3.5" aria-hidden="true" />
+              <Phone className="size-3" aria-hidden="true" />
               <span>{siteConfig.whatsapp.displayNumber}</span>
             </a>
             <a
               href={`mailto:${siteConfig.contact.email}`}
-              className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground transition-colors hover:text-brand-emerald"
+              className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-brand-emerald"
             >
-              <Mail className="size-3.5" aria-hidden="true" />
+              <Mail className="size-3" aria-hidden="true" />
               <span>{siteConfig.contact.email}</span>
             </a>
           </div>
 
-          <LanguageSwitcher className="ms-2 hidden xl:flex" />
-          <Button asChild size="sm" className="ms-2 bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
+          <LanguageSwitcher className="ms-1 hidden xl:flex" />
+          <Button asChild size="sm" className="ms-1 bg-brand-gold px-3 text-[13px] text-brand-charcoal hover:bg-brand-gold/90">
             <LocaleLink href={trialNavLink.href}>
               {labelFor(trialNavLink.label)} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
             </LocaleLink>

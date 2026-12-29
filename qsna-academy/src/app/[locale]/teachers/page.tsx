@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { BookOpenCheck, GraduationCap, HeartHandshake, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
@@ -79,7 +80,20 @@ export default function FacultyPage() {
                 </div>
               </div>
 
-              <div className="bg-card p-8 sm:p-10">
+              <div className="relative overflow-hidden bg-card p-8 sm:p-10">
+                <Image
+                  src="/image jamia.jpeg"
+                  alt=""
+                  fill
+                  aria-hidden="true"
+                  className="object-cover object-center opacity-50"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-card/55 via-card/15 to-card/10"
+                  aria-hidden="true"
+                />
+                <div className="relative z-10">
                 <p className="eyebrow">Our Esteemed and Qualified Faculty</p>
                 <div className="mt-5 space-y-5 text-sm leading-7 text-muted-foreground sm:text-base">
                   <p>
@@ -105,6 +119,7 @@ export default function FacultyPage() {
                     teachings of the Quran and Sunnah in their daily lives, building a strong foundation
                     of Islamic knowledge and practice.
                   </p>
+                </div>
                 </div>
               </div>
             </div>
