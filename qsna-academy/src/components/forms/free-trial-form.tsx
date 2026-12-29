@@ -1,6 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { useI18n } from "@/i18n/client";
+
+import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { CheckCircle2, LoaderCircle, LockKeyhole } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -82,6 +84,7 @@ function Field({
 }
 
 export function FreeTrialForm({ courses }: FreeTrialFormProps) {
+  const { t } = useI18n();
   const [values, setValues] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
@@ -100,16 +103,16 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
   function validate(current: FormState): FormErrors {
     const next: FormErrors = {};
 
-    if (!current.fullName.trim()) next.fullName = "Enter the learner's full name.";
+    if (!current.fullName.trim()) next.fullName = t("Enter the learner's full name.");
     if (!current.phone.trim()) {
-      next.phone = "Enter a WhatsApp or phone number.";
+      next.phone = t("Enter a WhatsApp or phone number.");
     } else if (!/^\+?[0-9\s().-]{7,20}$/.test(current.phone.trim())) {
-      next.phone = "Enter a valid number, including the country code.";
+      next.phone = t("Enter a valid number, including the country code.");
     }
-    if (!current.ageGroup) next.ageGroup = "Select an age group.";
-    if (!current.course) next.course = "Select a course or general guidance.";
-    if (!current.preferredTime) next.preferredTime = "Select a preferred class time.";
-    if (!current.privacyAcknowledged) next.privacyAcknowledged = "Please confirm you have read the privacy notice.";
+    if (!current.ageGroup) next.ageGroup = t("Select an age group.");
+    if (!current.course) next.course = t("Select a course or general guidance.");
+    if (!current.preferredTime) next.preferredTime = t("Select a preferred class time.");
+    if (!current.privacyAcknowledged) next.privacyAcknowledged = t("Please confirm you have read the privacy notice.");
 
     return next;
   }
@@ -173,14 +176,14 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
       if (!response.ok || !result?.ok) {
         setErrors({
           ...(result?.errors ?? {}),
-          form: result?.error ?? "We could not send your enquiry right now. Please try again.",
+          form: t(result?.error ?? "We could not send your enquiry right now. Please try again."),
         });
         return;
       }
 
       setSubmitted(true);
     } catch {
-      setErrors({ form: "We could not send your enquiry right now. Please check your connection and try again." });
+      setErrors({ form: t("We could not send your enquiry right now. Please check your connection and try again.") });
     } finally {
       setIsSubmitting(false);
     }
@@ -199,21 +202,21 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
         <span className="flex size-12 items-center justify-center rounded-full bg-brand-emerald/10 text-brand-emerald">
           <CheckCircle2 className="size-6" aria-hidden="true" />
         </span>
-        <h2 className="mt-6 font-heading text-3xl font-semibold text-foreground">Enquiry submitted successfully</h2>
+        <h2 className="mt-6 font-heading text-3xl font-semibold text-foreground">{t("Enquiry submitted successfully")}</h2>
         <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-          Your enquiry has been submitted successfully. Our academy team will review your request and contact you soon.
+          {t("Your enquiry has been submitted successfully. Our academy team will review your request and contact you soon.")}
         </p>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-          If you need an urgent response, you can also message the academy on WhatsApp at {siteConfig.whatsapp.displayNumber}.
+          {t("If you need an urgent response, you can also message the academy on WhatsApp at")} {siteConfig.whatsapp.displayNumber}.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild variant="outline">
             <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon className="size-4" aria-hidden="true" /> Message on WhatsApp
+              <WhatsAppIcon className="size-4" aria-hidden="true" /> {t("Message on WhatsApp")}
             </a>
           </Button>
           <Button onClick={resetForm} className="bg-brand-emerald text-white hover:bg-brand-emerald/90">
-            Send another enquiry
+            {t("Send another enquiry")}
           </Button>
         </div>
       </Card>
@@ -223,14 +226,14 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
   return (
     <form onSubmit={handleSubmit} noValidate>
       <section data-reveal="up" className="rounded-2xl border border-border bg-card/60 p-6 sm:p-8">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold uppercase">Free trial request</p>
-        <h2 className="mt-3 font-heading text-2xl font-semibold text-foreground">Request your 3-day trial</h2>
+        <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold uppercase">{t("Free trial request")}</p>
+        <h2 className="mt-3 font-heading text-2xl font-semibold text-foreground">{t("Request your 3-day trial")}</h2>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">
-          Only the essentials are needed so the academy can review your request and contact you.
+          {t("Only the essentials are needed so the academy can review your request and contact you.")}
         </p>
 
         <div className="hidden" aria-hidden="true">
-          <label htmlFor="trial-website">Website</label>
+          <label htmlFor="trial-website">{t("Website")}</label>
           <input
             id="trial-website"
             tabIndex={-1}
@@ -241,13 +244,13 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
         </div>
 
         <div className="mt-7 grid gap-5 sm:grid-cols-2">
-          <Field id="trial-fullName" label="Full name" error={errors.fullName}>
+          <Field id="trial-fullName" label={t("Full name")} error={errors.fullName}>
             <input
               id="trial-fullName"
               className={fieldClass(Boolean(errors.fullName))}
               value={values.fullName}
               onChange={(event) => setField("fullName", event.target.value)}
-              placeholder="Enter your full name"
+              placeholder={t("Enter your full name")}
               autoComplete="name"
               maxLength={120}
               disabled={isSubmitting}
@@ -258,9 +261,9 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
 
           <Field
             id="trial-phone"
-            label="WhatsApp / phone"
+            label={t("WhatsApp / phone")}
             error={errors.phone}
-            hint="Include the country code, for example +92 323 1234567."
+            hint={t("Include the country code, for example +92 323 1234567.")}
           >
             <input
               id="trial-phone"
@@ -277,7 +280,7 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
             />
           </Field>
 
-          <Field id="trial-ageGroup" label="Student age group" error={errors.ageGroup}>
+          <Field id="trial-ageGroup" label={t("Student age group")} error={errors.ageGroup}>
             <select
               id="trial-ageGroup"
               className={fieldClass(Boolean(errors.ageGroup))}
@@ -287,16 +290,16 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
               aria-invalid={Boolean(errors.ageGroup)}
               aria-describedby={errors.ageGroup ? "trial-ageGroup-error" : undefined}
             >
-              <option value="">Select an age group</option>
+              <option value="">{t("Select an age group")}</option>
               {ageGroups.map((group) => (
                 <option key={group.value} value={group.value}>
-                  {group.label}
+                  {t(group.label)}
                 </option>
               ))}
             </select>
           </Field>
 
-          <Field id="trial-course" label="Course interested in" error={errors.course}>
+          <Field id="trial-course" label={t("Course interested in")} error={errors.course}>
             <select
               id="trial-course"
               className={fieldClass(Boolean(errors.course))}
@@ -306,8 +309,8 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
               aria-invalid={Boolean(errors.course)}
               aria-describedby={errors.course ? "trial-course-error" : undefined}
             >
-              <option value="">Select a course</option>
-              <option value="guidance">General guidance / scholar recommendation</option>
+              <option value="">{t("Select a course")}</option>
+              <option value="guidance">{t("General guidance / scholar recommendation")}</option>
               {courses.map((course) => (
                 <option key={course.id} value={course.id}>
                   {course.title}
@@ -316,7 +319,7 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
             </select>
           </Field>
 
-          <Field id="trial-preferredTime" label="Preferred class time" className="sm:col-span-2" error={errors.preferredTime}>
+          <Field id="trial-preferredTime" label={t("Preferred class time")} className="sm:col-span-2" error={errors.preferredTime}>
             <select
               id="trial-preferredTime"
               className={fieldClass(Boolean(errors.preferredTime))}
@@ -326,11 +329,11 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
               aria-invalid={Boolean(errors.preferredTime)}
               aria-describedby={errors.preferredTime ? "trial-preferredTime-error" : undefined}
             >
-              <option value="">Select a time window</option>
-              <option value="morning">Morning (6am–12pm)</option>
-              <option value="afternoon">Afternoon (12pm–5pm)</option>
-              <option value="evening">Evening (5pm–10pm)</option>
-              <option value="flexible">Flexible / any time</option>
+              <option value="">{t("Select a time window")}</option>
+              <option value="morning">{t("Morning (6am–12pm)")}</option>
+              <option value="afternoon">{t("Afternoon (12pm–5pm)")}</option>
+              <option value="evening">{t("Evening (5pm–10pm)")}</option>
+              <option value="flexible">{t("Flexible / any time")}</option>
             </select>
           </Field>
         </div>
@@ -348,10 +351,10 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
           />
           <div>
             <Label htmlFor="trial-privacyAcknowledged" className="cursor-pointer text-sm leading-6 font-normal text-foreground">
-              I have read the privacy notice and consent to the academy contacting me about this trial request. <span className="text-destructive">*</span>
+              {t("I have read the privacy notice and consent to the academy contacting me about this trial request.")} <span className="text-destructive">*</span>
             </Label>
             <Link href="/privacy-policy" className="mt-1 block text-xs text-brand-emerald underline underline-offset-4">
-              Read the privacy notice
+              {t("Read the privacy notice")}
             </Link>
           </div>
         </div>
@@ -365,7 +368,7 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
           <div role="alert" className="mt-5 rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-sm leading-6 text-destructive">
             <p>{errors.form}</p>
             <a href={buildWhatsAppFallback(values)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-2 font-medium underline underline-offset-4">
-              <WhatsAppIcon className="size-4" aria-hidden="true" /> Contact us on WhatsApp instead
+              <WhatsAppIcon className="size-4" aria-hidden="true" /> {t("Contact us on WhatsApp instead")}
             </a>
           </div>
         )}
@@ -377,7 +380,7 @@ export function FreeTrialForm({ courses }: FreeTrialFormProps) {
           </p>
           <Button type="submit" size="lg" disabled={isSubmitting} className="w-full shrink-0 bg-brand-emerald text-white hover:bg-brand-emerald/90 sm:w-auto">
             {isSubmitting ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null}
-            {isSubmitting ? "Submitting..." : "Submit free trial request"}
+            {isSubmitting ? t("Submitting...") : t("Submit free trial request")}
           </Button>
         </div>
       </section>

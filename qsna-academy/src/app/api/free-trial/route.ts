@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { dictionaries } from "@/i18n/dictionaries";
+import { getRequestLocale } from "@/i18n/request-locale";
 import { renderEnquiryEmail } from "@/lib/email/templates";
 import { sendAcademyEmail } from "@/lib/email/resend";
 
@@ -34,11 +36,16 @@ function isValidPhone(value: string) {
 }
 
 export async function POST(request: Request) {
+  const locale = await getRequestLocale();
+  const t = (value: string) => {
+    const entry = (dictionaries[locale] as Record<string, unknown>)[value];
+    return typeof entry === "string" ? entry : value;
+  };
   let body: TrialPayload;
   try {
     body = (await request.json()) as TrialPayload;
   } catch {
-    return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: t("Invalid request.") }, { status: 400 });
   }
 
   // Honeypot: silently accept obvious bot submissions.
@@ -54,16 +61,16 @@ export async function POST(request: Request) {
   const privacyAcknowledged = body.privacyAcknowledged === true;
 
   const errors: Record<string, string> = {};
-  if (!fullName) errors.fullName = "Enter the learner's full name.";
-  if (!phone) errors.phone = "Enter a WhatsApp or phone number.";
-  else if (!isValidPhone(phone)) errors.phone = "Enter a valid number, including the country code.";
-  if (!ageGroups[ageGroup]) errors.ageGroup = "Select an age group.";
-  if (!course) errors.course = "Select a course or general guidance.";
-  if (!preferredTimes[preferredTime]) errors.preferredTime = "Select a preferred class time.";
-  if (!privacyAcknowledged) errors.privacyAcknowledged = "Please confirm you have read the privacy notice.";
+  if (!fullName) errors.fullName = t("Enter the learner's full name.");
+  if (!phone) errors.phone = t("Enter a WhatsApp or phone number.");
+  else if (!isValidPhone(phone)) errors.phone = t("Enter a valid number, including the country code.");
+  if (!ageGroups[ageGroup]) errors.ageGroup = t("Select an age group.");
+  if (!course) errors.course = t("Select a course or general guidance.");
+  if (!preferredTimes[preferredTime]) errors.preferredTime = t("Select a preferred class time.");
+  if (!privacyAcknowledged) errors.privacyAcknowledged = t("Please confirm you have read the privacy notice.");
 
   if (Object.keys(errors).length > 0) {
-    return NextResponse.json({ ok: false, error: "Please check the highlighted fields.", errors }, { status: 400 });
+    return NextResponse.json({ ok: false, error: t("Please check the highlighted fields."), errors }, { status: 400 });
   }
 
   const submittedAt = new Intl.DateTimeFormat("en-GB", {
@@ -111,7 +118,10 @@ export async function POST(request: Request) {
   });
 
   if (!result.ok) {
-    return NextResponse.json({ ok: false, error: result.error }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: t("We could not send your enquiry right now. Please try again.") },
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ ok: true });

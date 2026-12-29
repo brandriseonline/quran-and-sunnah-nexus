@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LocaleLink as Link } from "@/components/i18n/locale-link";
 import { Check, CircleDollarSign, MessageCircle, Sparkles, Users } from "lucide-react";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";

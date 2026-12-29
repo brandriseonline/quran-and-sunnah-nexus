@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { dictionaries } from "@/i18n/dictionaries";
+import { getRequestLocale } from "@/i18n/request-locale";
 import { renderEnquiryEmail } from "@/lib/email/templates";
 import { sendAcademyEmail } from "@/lib/email/resend";
 
@@ -31,11 +33,16 @@ function isValidPhone(value: string) {
 }
 
 export async function POST(request: Request) {
+  const locale = await getRequestLocale();
+  const t = (value: string) => {
+    const entry = (dictionaries[locale] as Record<string, unknown>)[value];
+    return typeof entry === "string" ? entry : value;
+  };
   let body: ContactPayload;
   try {
     body = (await request.json()) as ContactPayload;
   } catch {
-    return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: t("Invalid request.") }, { status: 400 });
   }
 
   // Honeypot: silently accept obvious bot submissions.
@@ -55,18 +62,18 @@ export async function POST(request: Request) {
   const privacyAcknowledged = body.privacyAcknowledged === true;
 
   const errors: Record<string, string> = {};
-  if (!fullName) errors.fullName = "Enter your full name.";
-  if (!email) errors.email = "Enter an email address.";
-  else if (!isValidEmail(email)) errors.email = "Enter a valid email address.";
-  if (phone && !isValidPhone(phone)) errors.phone = "Enter a valid number, including the country code.";
-  if (!nativeLanguage) errors.nativeLanguage = "Select your native language.";
-  if (!subject) errors.subject = "Select a subject for your enquiry.";
-  if (!allowedContactMethods.has(contactMethod)) errors.contactMethod = "Select how you would prefer to be contacted.";
-  if (!message) errors.message = "Write a short message so the academy can help.";
-  if (!privacyAcknowledged) errors.privacyAcknowledged = "Please confirm you have read the privacy policy.";
+  if (!fullName) errors.fullName = t("Enter your full name.");
+  if (!email) errors.email = t("Enter an email address.");
+  else if (!isValidEmail(email)) errors.email = t("Enter a valid email address.");
+  if (phone && !isValidPhone(phone)) errors.phone = t("Enter a valid number, including the country code.");
+  if (!nativeLanguage) errors.nativeLanguage = t("Select your native language.");
+  if (!subject) errors.subject = t("Select a subject for your enquiry.");
+  if (!allowedContactMethods.has(contactMethod)) errors.contactMethod = t("Select how you would prefer to be contacted.");
+  if (!message) errors.message = t("Write a short message so the academy can help.");
+  if (!privacyAcknowledged) errors.privacyAcknowledged = t("Please confirm you have read the privacy policy.");
 
   if (Object.keys(errors).length > 0) {
-    return NextResponse.json({ ok: false, error: "Please check the highlighted fields.", errors }, { status: 400 });
+    return NextResponse.json({ ok: false, error: t("Please check the highlighted fields."), errors }, { status: 400 });
   }
 
   const submittedAt = new Intl.DateTimeFormat("en-GB", {
@@ -112,7 +119,10 @@ export async function POST(request: Request) {
   });
 
   if (!result.ok) {
-    return NextResponse.json({ ok: false, error: result.error }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: t("We could not send your enquiry right now. Please try again.") },
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ ok: true });

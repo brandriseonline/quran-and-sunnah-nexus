@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -25,6 +24,9 @@ import {
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { LocaleLink } from "@/components/i18n/locale-link";
+import { useI18n } from "@/i18n/client";
 import { directNavLinks, navGroups, trialNavLink } from "@/data/navigation";
 import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/utils";
@@ -43,8 +45,43 @@ const navItemIcons: Record<string, LucideIcon> = {
   "/faq": HelpCircle,
 };
 
+const navLabelKeys: Record<string, string> = {
+  Courses: "nav.courses",
+  "Global Classes": "nav.globalClasses",
+  About: "nav.about",
+  Resources: "nav.resources",
+  Pricing: "nav.pricing",
+  Contact: "nav.contact",
+  "Book Free Trial": "nav.bookFreeTrial",
+  "All Courses": "nav.courses.all",
+  "Learning Paths": "nav.courses.paths",
+  "Explore Islam": "nav.courses.explore",
+  "About Us": "nav.about.us",
+  "Our Faculty": "nav.about.faculty",
+  "How It Works": "nav.about.how",
+  "Student Reviews": "nav.about.reviews",
+  "Blog & Articles": "nav.resources.blog",
+  "Student Resources": "nav.resources.student",
+  FAQ: "nav.resources.faq",
+};
+
+const navDescKeys: Record<string, string> = {
+  "Browse the full course catalogue.": "nav.courses.allDesc",
+  "See structured study routes.": "nav.courses.pathsDesc",
+  "A welcoming route for new learners.": "nav.courses.exploreDesc",
+  "Mission, approach and values.": "nav.about.usDesc",
+  "Learn about our qualified teaching faculty.": "nav.about.facultyDesc",
+  "The learner journey.": "nav.about.howDesc",
+  "What students say.": "nav.about.reviewsDesc",
+  "Articles and resources.": "nav.resources.blogDesc",
+  "Helpful links for learners.": "nav.resources.studentDesc",
+  "Expandable answers and guidance.": "nav.resources.faqDesc",
+  "Regions for scheduling guidance, not language options.": "nav.globalClasses.note",
+};
+
 export function Header() {
   const pathname = usePathname();
+  const { locale, t } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
@@ -82,7 +119,21 @@ export function Header() {
   }, []);
 
   function isActive(href: string) {
-    return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+    const localePath = `/${locale}${href === "/" ? "" : href}`;
+    return pathname === localePath || (href !== "/" && pathname.startsWith(`${localePath}/`));
+  }
+
+  function labelFor(text: string) {
+    const key = navLabelKeys[text];
+    if (key) return t(key);
+    if (text.includes(" Classes")) return t(text);
+    return text;
+  }
+
+  function descriptionFor(text?: string) {
+    if (!text) return undefined;
+    const key = navDescKeys[text];
+    return key ? t(key) : text;
   }
 
   return (
@@ -91,19 +142,19 @@ export function Header() {
       onClick={handleNavigation}
     >
       <div ref={navRef} className="container-qsna flex min-h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${siteConfig.name} home`}>
+        <LocaleLink href="/" className="flex shrink-0 items-center gap-3" aria-label={t("header.homeAria")}>
           <BrandLogo className="size-10 shrink-0 sm:size-11" />
           <span className="hidden sm:block">
             <span className="block font-heading text-[15px] font-semibold leading-tight tracking-tight text-foreground">
               Quran &amp; Sunnah Nexus
             </span>
             <span className="mt-0.5 block text-[10px] font-semibold leading-tight tracking-[0.28em] text-brand-gold uppercase">
-              Academy
+              {t("Academy")}
             </span>
           </span>
-        </Link>
+        </LocaleLink>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label={t("header.mainNav")} className="hidden items-center gap-1 xl:flex">
           {navGroups.map((group) => {
             const isOpen = openGroup === group.id;
             const isGlobalClasses = group.id === "global-classes";
@@ -117,18 +168,18 @@ export function Header() {
                 onMouseLeave={() => setOpenGroup(null)}
               >
                 <div className="flex items-center">
-                  <Link
+                  <LocaleLink
                     href={group.href}
                     className={cn(
                       "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
                       groupActive && "text-brand-emerald"
                     )}
                   >
-                    {group.label}
-                  </Link>
+                    {labelFor(group.label)}
+                  </LocaleLink>
                   <button
                     type="button"
-                    aria-label={`${isOpen ? "Close" : "Open"} ${group.label} menu`}
+                    aria-label={isOpen ? t("header.closeLinks", { label: labelFor(group.label) }) : t("header.openLinks", { label: labelFor(group.label) })}
                     aria-expanded={isOpen}
                     aria-controls={`nav-panel-${group.id}`}
                     onClick={() => setOpenGroup(isOpen ? null : group.id)}
@@ -141,19 +192,23 @@ export function Header() {
                 <div
                   id={`nav-panel-${group.id}`}
                   className={cn(
-                    "absolute top-full left-0 z-50 pt-2",
+                    "absolute top-full start-0 z-50 pt-2",
                     isGlobalClasses ? "w-[23rem]" : "w-60",
                     isOpen ? "block" : "hidden"
                   )}
                 >
                   <div className="rounded-xl border border-border bg-card p-1.5 shadow-xl">
+                    {isGlobalClasses && group.note && (
+                      <p className="px-2.5 pb-1 pt-1 text-[11px] leading-5 text-muted-foreground">{t("nav.globalClasses.note")}</p>
+                    )}
                     <ul className={cn("space-y-0.5", isGlobalClasses && "grid grid-cols-2 gap-0.5")}>
                       {group.items.map((item) => {
                         const Icon = navItemIcons[item.href];
                         return (
                           <li key={item.href}>
-                            <Link
+                            <LocaleLink
                               href={item.href}
+                              title={descriptionFor(item.description)}
                               className={cn(
                                 "flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-brand-emerald/10",
                                 isActive(item.href) && "bg-brand-emerald/10 text-brand-emerald"
@@ -162,8 +217,8 @@ export function Header() {
                               {!isGlobalClasses && Icon && (
                                 <Icon className="size-3.5 shrink-0 text-brand-emerald" aria-hidden="true" />
                               )}
-                              <span className="truncate">{item.label}</span>
-                            </Link>
+                              <span className="truncate">{labelFor(item.label)}</span>
+                            </LocaleLink>
                           </li>
                         );
                       })}
@@ -175,7 +230,7 @@ export function Header() {
           })}
 
           {directNavLinks.map((link) => (
-            <Link
+            <LocaleLink
               key={link.href}
               href={link.href}
               className={cn(
@@ -183,11 +238,11 @@ export function Header() {
                 isActive(link.href) && "text-brand-emerald"
               )}
             >
-              {link.label}
-            </Link>
+              {labelFor(link.label)}
+            </LocaleLink>
           ))}
 
-          <div className="ml-2 hidden items-center gap-3 border-l border-border pl-4 2xl:flex">
+          <div className="ms-2 hidden items-center gap-3 border-s border-border ps-4 2xl:flex">
             <a
               href={whatsappUrl()}
               target="_blank"
@@ -206,26 +261,28 @@ export function Header() {
             </a>
           </div>
 
-          <Button asChild size="sm" className="ml-2 bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
-            <Link href={trialNavLink.href}>
-              {trialNavLink.label} <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+          <LanguageSwitcher className="ms-2 hidden xl:flex" />
+          <Button asChild size="sm" className="ms-2 bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
+            <LocaleLink href={trialNavLink.href}>
+              {labelFor(trialNavLink.label)} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+            </LocaleLink>
           </Button>
         </nav>
 
         <div className="flex items-center gap-2 xl:hidden">
+          <LanguageSwitcher compact className="me-1" />
           <a
             href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Ask QSNA on WhatsApp"
+            aria-label={t("header.whatsappAsk")}
             className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-brand-emerald/10 hover:text-brand-emerald"
           >
             <WhatsAppIcon className="size-5" aria-hidden="true" />
           </a>
           <button
             type="button"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={mobileOpen ? t("header.closeMenu") : t("header.openMenu")}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             onClick={() => setMobileOpen((open) => !open)}
@@ -237,7 +294,7 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <nav id="mobile-nav" aria-label="Mobile navigation" className="border-t border-border bg-background xl:hidden">
+        <nav id="mobile-nav" aria-label={t("header.mobileNav")} className="border-t border-border bg-background xl:hidden">
           <div className="container-qsna max-h-[calc(100vh-4rem)] overflow-y-auto py-4">
             <ul className="space-y-2">
               {navGroups.map((group) => {
@@ -245,18 +302,18 @@ export function Header() {
                 return (
                   <li key={group.id} className="border-b border-border/70 pb-2">
                     <div className="flex items-center justify-between gap-2">
-                      <Link
+                      <LocaleLink
                         href={group.href}
                         className={cn(
                           "flex-1 py-2 text-sm font-semibold text-foreground",
                           isActive(group.href) && "text-brand-emerald"
                         )}
                       >
-                        {group.label}
-                      </Link>
+                        {labelFor(group.label)}
+                      </LocaleLink>
                       <button
                         type="button"
-                        aria-label={`${isOpen ? "Close" : "Open"} ${group.label} links`}
+                        aria-label={isOpen ? t("header.closeLinks", { label: labelFor(group.label) }) : t("header.openLinks", { label: labelFor(group.label) })}
                         aria-expanded={isOpen}
                         aria-controls={`mobile-nav-${group.id}`}
                         onClick={() => setMobileGroup(isOpen ? null : group.id)}
@@ -266,12 +323,12 @@ export function Header() {
                       </button>
                     </div>
                     {isOpen && (
-                      <ul id={`mobile-nav-${group.id}`} className="mt-1 space-y-1 pl-3">
+                      <ul id={`mobile-nav-${group.id}`} className="mt-1 space-y-1 ps-3">
                         {group.items.map((item) => {
                           const Icon = navItemIcons[item.href];
                           return (
                             <li key={item.href}>
-                              <Link
+                              <LocaleLink
                                 href={item.href}
                                 className={cn(
                                   "flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-brand-emerald/10 hover:text-foreground",
@@ -281,8 +338,8 @@ export function Header() {
                                 {group.id !== "global-classes" && Icon && (
                                   <Icon className="size-4 shrink-0 text-brand-emerald" aria-hidden="true" />
                                 )}
-                                {item.label}
-                              </Link>
+                                {labelFor(item.label)}
+                              </LocaleLink>
                             </li>
                           );
                         })}
@@ -294,15 +351,15 @@ export function Header() {
 
               {directNavLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <LocaleLink
                     href={link.href}
                     className={cn(
                       "block py-2 text-sm font-semibold text-foreground",
                       isActive(link.href) && "text-brand-emerald"
                     )}
                   >
-                    {link.label}
-                  </Link>
+                    {labelFor(link.label)}
+                  </LocaleLink>
                 </li>
               ))}
 
@@ -327,9 +384,9 @@ export function Header() {
 
               <li className="pt-2">
                 <Button asChild className="w-full bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
-                  <Link href={trialNavLink.href}>
-                    {trialNavLink.label} <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
+                  <LocaleLink href={trialNavLink.href}>
+                    {labelFor(trialNavLink.label)} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+                  </LocaleLink>
                 </Button>
               </li>
             </ul>
