@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { Languages } from "lucide-react";
 import { useI18n } from "@/i18n/client";
 import { localeLabels, locales, type Locale } from "@/i18n/config";
 import { localizedHref } from "@/i18n/links";
@@ -19,8 +18,7 @@ export function LanguageSwitcher({
   const router = useRouter();
 
   return (
-    <label className={cn("inline-flex items-center gap-2", className)}>
-      <Languages className="size-4 text-brand-gold" aria-hidden="true" />
+    <label className={cn("inline-flex items-center", className)}>
       <span className="sr-only">{t("language.switcherLabel")}</span>
       <select
         data-i18n-skip
