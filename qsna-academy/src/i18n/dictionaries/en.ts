@@ -84,6 +84,23 @@ export const en: Dictionary = {
   "whatsapp.chat": "Chat on WhatsApp",
   "whatsapp.aria": "Chat with {name} on WhatsApp",
 
+  "metadata.homeTitle": "Online Quran & Islamic Studies Academy",
+  "metadata.homeKeywords":
+    "online Quran classes, Quran with Tajweed, online Islamic studies, Quran academy, online Hifz classes",
+  "metadata.coursesDescription":
+    "Explore online Quran, Tajweed, Hifz, Arabic and Islamic studies courses for children and adults at QSNA.",
+  "metadata.coursesKeywords":
+    "online Quran courses, Tajweed classes, Hifz-ul-Quran, online Arabic classes, Islamic studies for children and adults",
+  "metadata.aboutDescription":
+    "Learn about the mission, teaching approach and qualified faculty at Quran & Sunnah Nexus Academy.",
+  "metadata.faqDescription":
+    "Answers to common questions about QSNA online Quran and Islamic studies classes, scheduling, free trials and pricing.",
+  "metadata.trialKeywords":
+    "free Quran trial class, online Quran trial, book Quran class, online Tajweed trial",
+  "metadata.privacyDescription":
+    "Read how Quran & Sunnah Nexus Academy handles enquiry information submitted through its website.",
+  "metadata.termsDescription":
+    "Read the terms for using the Quran & Sunnah Nexus Academy website and enquiry forms.",
   "home.meta.title": "Home",
   "home.hero.eyebrow": "Online Quran & Islamic Studies",
   "home.hero.title": "Learn the Quran and Sunnah with clarity and care",

@@ -9,6 +9,7 @@ import { CtaSection } from "@/components/sections/cta";
 import { buttonVariants } from "@/components/ui/button";
 import { getCoursesBySlugs, getLearningPathBySlug, getLearningPaths } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 type PathDetailProps = {
   params: Promise<{ slug: string }>;
@@ -23,8 +24,11 @@ export async function generateMetadata({ params }: PathDetailProps): Promise<Met
   const { slug } = await params;
   const locale = await getCurrentLocale();
   const path = await getLearningPathBySlug(slug, locale);
-  if (!path) return await pageMetadata("Path not found", "The requested learning path could not be found.");
-  return await pageMetadata(path.title, path.summary);
+  if (!path)
+    return await pageMetadata("Path not found", "The requested learning path could not be found.", `/learning-paths/${slug}`, {
+      noIndex: true,
+    });
+  return await pageMetadata(path.title, path.summary, `/learning-paths/${path.slug}`);
 }
 
 export default async function LearningPathDetailPage({ params }: PathDetailProps) {
@@ -105,6 +109,12 @@ export default async function LearningPathDetailPage({ params }: PathDetailProps
       <CtaSection
         title="Want help choosing a path?"
         description="Send an enquiry describing your current level and goals, and the academy can help you choose a suitable starting point."
+      />
+      <PageStructuredData
+        path={`/learning-paths/${path.slug}`}
+        title={path.title}
+        description={path.summary}
+        trail={[{ name: "Learning Paths", path: "/learning-paths" }, { name: path.title }]}
       />
     </>
   );

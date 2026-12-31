@@ -1,6 +1,7 @@
 import type { SacredText } from "@/types";
 import { SacredMarquee } from "@/components/sections/sacred-marquee";
 import { getCurrentLocale } from "@/i18n/server";
+import { getDictionaryByLocale } from "@/i18n/dictionaries";
 
 type HeroHadithProps = {
   hadith: SacredText;
@@ -10,6 +11,11 @@ type HeroHadithProps = {
 
 export async function HeroHadith({ hadith, compact = false, bare = false }: HeroHadithProps) {
   const locale = await getCurrentLocale();
+  const dictionary = getDictionaryByLocale(locale) as Record<string, unknown>;
+  const dictionaryEntry = dictionary[hadith.english];
+  const translation =
+    typeof dictionaryEntry === "string" ? dictionaryEntry : hadith.english;
+  const translationLang = typeof dictionaryEntry === "string" ? locale : "en";
   if (bare) {
     return <SacredMarquee hadith={hadith} size={compact ? "compact" : "default"} align="right" />;
   }
@@ -35,17 +41,17 @@ export async function HeroHadith({ hadith, compact = false, bare = false }: Hero
         className={compact ? "mt-2" : "mt-5"}
       />
       <p
-        lang={locale}
+        lang={translationLang}
         className={`mx-auto text-center text-white/90 ${
           compact
             ? "mt-2 max-w-3xl text-xs leading-5 sm:text-sm"
             : "mt-6 max-w-4xl text-base leading-8 sm:text-lg"
         }`}
       >
-        {hadith.english}
+        {translation}
       </p>
       <p
-        className={`text-center font-medium tracking-wide text-brand-gold ${
+        className={`text-center font-medium tracking-wide text-brand-gold-light ${
           compact ? "mt-2 text-[10px] sm:text-[11px]" : "mt-5 text-sm"
         }`}
       >

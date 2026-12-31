@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { getGlobalRegionBySlug, getGlobalRegions } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 type GlobalRegionPageProps = {
@@ -26,12 +27,15 @@ export async function generateMetadata({ params }: GlobalRegionPageProps): Promi
   const region = await getGlobalRegionBySlug(slug, locale);
 
   if (!region) {
-    return await pageMetadata("Region not found", "The requested QSNA global class region was not found.");
+    return await pageMetadata("Region not found", "The requested QSNA global class region was not found.", `/global-classes/${slug}`, {
+      noIndex: true,
+    });
   }
 
   return await pageMetadata(
     `${region.name} Online Quran Classes`,
-    `Scheduling guidance for learners based in ${region.name}.`
+    `Scheduling guidance for learners based in ${region.name}.`,
+    `/global-classes/${region.slug}`
   );
 }
 
@@ -51,7 +55,7 @@ export default async function GlobalRegionPage({ params }: GlobalRegionPageProps
         title={`Online Quran & Sunnah learning for ${region.name}`}
         description={region.summary}
       >
-        <Button asChild size="lg" className="bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
+        <Button asChild size="lg" className="bg-brand-gold text-brand-ivory hover:bg-brand-gold/90">
           <Link href="/free-trial">
             Book a free trial <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
@@ -90,7 +94,7 @@ export default async function GlobalRegionPage({ params }: GlobalRegionPageProps
               Try the redesigned free-trial form, or open WhatsApp to ask a question before completing it.
             </p>
             <div className="mt-7 space-y-3">
-              <Button asChild className="w-full bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
+              <Button asChild className="w-full bg-brand-gold text-brand-ivory hover:bg-brand-gold/90">
                 <Link href="/free-trial">
                   Open the trial form <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
@@ -104,6 +108,12 @@ export default async function GlobalRegionPage({ params }: GlobalRegionPageProps
           </Card>
         </div>
       </section>
+      <PageStructuredData
+        path={`/global-classes/${region.slug}`}
+        title={`${region.name} Online Quran Classes`}
+        description={`Scheduling guidance for learners based in ${region.name}.`}
+        trail={[{ name: "Global Classes", path: "/global-classes" }, { name: region.name }]}
+      />
     </>
   );
 }

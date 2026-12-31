@@ -13,10 +13,10 @@ const socialIcons = {
 };
 
 const activeSocialClass =
-  "inline-flex size-11 items-center justify-center rounded-full border border-brand-gold/30 bg-brand-gold/10 text-brand-gold transition duration-200 hover:-translate-y-0.5 hover:border-brand-gold hover:bg-brand-gold hover:text-brand-charcoal hover:shadow-lg hover:shadow-brand-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/70";
+  "inline-flex size-11 items-center justify-center rounded-full border border-brand-gold-light/30 bg-brand-gold-light/10 text-brand-gold-light transition duration-200 hover:-translate-y-0.5 hover:border-brand-gold-light hover:bg-brand-gold-light hover:text-brand-charcoal hover:shadow-lg hover:shadow-brand-gold-light/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-light/70";
 
 const pendingSocialClass =
-  "inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/30";
+  "inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/60";
 
 const exploreLinks = [
   { href: "/courses", labelKey: "nav.courses" },
@@ -44,7 +44,7 @@ export async function Footer() {
       <div className="container-qsna grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
         <div>
           <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-brand-gold text-xs font-bold text-brand-charcoal">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-brand-gold-light text-xs font-bold text-brand-charcoal">
               QSNA
             </span>
             <div>
@@ -98,7 +98,7 @@ export async function Footer() {
             </li>
             <li>{t(siteConfig.contact.location)}</li>
           </ul>
-          <p className="mt-6 text-xs font-semibold tracking-[0.18em] text-white/50 uppercase">{t("footer.follow")}</p>
+          <p className="mt-6 text-xs font-semibold tracking-[0.18em] text-white/60 uppercase">{t("footer.follow")}</p>
           <div className="mt-3 flex flex-wrap gap-2.5">
             {siteConfig.socials.map((social) => {
               const Icon = socialIcons[social.name];

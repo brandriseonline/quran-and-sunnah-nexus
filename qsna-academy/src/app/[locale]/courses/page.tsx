@@ -9,11 +9,14 @@ import { HeroHadith } from "@/components/sections/hero-hadith";
 import { categoryImages } from "@/data/category-images";
 import { getCategories, getHadithById } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Courses",
-  "Browse the QSNA course catalogue across seven areas of study."
+  "metadata.coursesDescription",
+  "/courses",
+  { keywords: "metadata.coursesKeywords" }
 );
 };
 
@@ -34,7 +37,7 @@ export default async function CoursesPage() {
       >
         <Link
           href="/free-trial"
-          className="inline-flex items-center gap-2 rounded-lg bg-brand-gold px-5 py-3 text-sm font-semibold text-brand-charcoal transition-colors hover:bg-brand-gold/90"
+          className="inline-flex items-center gap-2 rounded-lg bg-brand-gold px-5 py-3 text-sm font-semibold text-brand-ivory transition-colors hover:bg-brand-gold/90"
         >
           Book a free trial <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
@@ -47,7 +50,7 @@ export default async function CoursesPage() {
           description="Open a category to see all of its courses."
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((category) => {
+          {categories.map((category, index) => {
             const image = categoryImages[category.slug];
             return (
               <Link
@@ -59,17 +62,18 @@ export default async function CoursesPage() {
                 {image && (
                   <Image
                     src={image}
-                    alt={category.name}
+                    alt={`Illustration representing ${category.name} courses`}
                     fill
+                    priority={index < 3}
                     className="object-cover object-bottom origin-bottom scale-[1.06] transition-transform duration-500 ease-out group-hover:scale-110"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 transition-colors duration-300 group-hover:from-black/80 group-hover:via-black/30 group-hover:to-black/5" />
                 <div className="relative z-10 mt-auto flex flex-col gap-3 p-5 text-white">
-                  <span className="sr-only">{category.name}</span>
+                  <h2 className="font-heading text-lg font-semibold text-white">{category.name}</h2>
                   <p className="line-clamp-2 text-sm leading-6 text-white/85">{category.description}</p>
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-gold">
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-gold-light">
                     View courses <ArrowRight className="size-4" aria-hidden="true" />
                   </span>
                 </div>
@@ -78,6 +82,12 @@ export default async function CoursesPage() {
           })}
         </div>
       </section>
+      <PageStructuredData
+        path="/courses"
+        title="Courses"
+        description="metadata.coursesDescription"
+        trail={[{ name: "Courses" }]}
+      />
     </>
   );
 }

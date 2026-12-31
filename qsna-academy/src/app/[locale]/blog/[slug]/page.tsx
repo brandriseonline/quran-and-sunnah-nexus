@@ -9,6 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { getArticleBySlug, getArticles } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { articleSchema } from "@/lib/structured-data";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 type ArticleDetailProps = {
   params: Promise<{ slug: string }>;
@@ -23,8 +25,11 @@ export async function generateMetadata({ params }: ArticleDetailProps): Promise<
   const { slug } = await params;
   const locale = await getCurrentLocale();
   const article = await getArticleBySlug(slug, locale);
-  if (!article) return await pageMetadata("Article not found", "The requested article could not be found.");
-  return await pageMetadata(article.title, article.excerpt);
+  if (!article)
+    return await pageMetadata("Article not found", "The requested article could not be found.", `/blog/${slug}`, {
+      noIndex: true,
+    });
+  return await pageMetadata(article.title, article.excerpt, `/blog/${slug}`, { ogType: "article" });
 }
 
 export default async function ArticleDetailPage({ params }: ArticleDetailProps) {
@@ -66,6 +71,15 @@ export default async function ArticleDetailPage({ params }: ArticleDetailProps) 
           </div>
         </div>
       </article>
+      <PageStructuredData
+        path={`/blog/${article.slug}`}
+        title={article.title}
+        description={article.excerpt}
+        trail={[{ name: "Blog", path: "/blog" }, { name: article.title }]}
+        extras={[articleSchema(article, locale)].filter(
+          (schema): schema is Record<string, unknown> => Boolean(schema)
+        )}
+      />
     </>
   );
 }

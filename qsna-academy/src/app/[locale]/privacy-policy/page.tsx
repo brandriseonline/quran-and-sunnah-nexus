@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Privacy policy",
-  "Initial privacy notice for the QSNA Stage 1 review build, pending legal review."
+  "metadata.privacyDescription",
+  "/privacy-policy"
 );
 };
 
@@ -50,6 +52,12 @@ export default function PrivacyPolicyPage() {
           ))}
         </div>
       </section>
+      <PageStructuredData
+        path="/privacy-policy"
+        title="Privacy policy"
+        description="metadata.privacyDescription"
+        trail={[{ name: "Privacy policy" }]}
+      />
     </>
   );
 }

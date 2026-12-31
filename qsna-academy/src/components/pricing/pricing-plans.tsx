@@ -8,7 +8,7 @@ import { whatsappUrl } from "@/lib/whatsapp";
 export function PricingPlans() {
   return (
     <div>
-      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-3" aria-label="Pricing highlights">
+      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-3" role="group" aria-label="Pricing highlights">
         {["Personalized", "Flexible", "Consultation-based"].map((label) => (
           <span
             key={label}
@@ -37,7 +37,7 @@ export function PricingPlans() {
               )}
             >
               {isFeatured && (
-                <span className="absolute -top-3 right-5 inline-flex items-center gap-1 rounded-full bg-brand-gold px-3 py-1 text-[0.68rem] font-bold tracking-[0.08em] text-brand-charcoal uppercase">
+                <span className="absolute -top-3 right-5 inline-flex items-center gap-1 rounded-full bg-brand-gold px-3 py-1 text-[0.68rem] font-bold tracking-[0.08em] text-brand-ivory uppercase">
                   <Sparkles className="size-3" aria-hidden="true" />
                   Popular choice
                 </span>

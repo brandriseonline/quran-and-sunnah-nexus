@@ -5,11 +5,13 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Student Resources",
-  "Helpful public links for QSNA learners, collected in one place."
+  "Helpful public links for QSNA learners, collected in one place.",
+  "/student-resources"
 );
 };
 
@@ -78,6 +80,12 @@ export default function StudentResourcesPage() {
           ))}
         </div>
       </section>
+      <PageStructuredData
+        path="/student-resources"
+        title="Student Resources"
+        description="Helpful public links for QSNA learners, collected in one place."
+        trail={[{ name: "Student Resources" }]}
+      />
     </>
   );
 }

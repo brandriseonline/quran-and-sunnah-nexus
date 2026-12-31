@@ -7,11 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getGlobalRegions } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Global Classes",
-  "Explore the regions where QSNA online classes are scheduled."
+  "Explore the regions where QSNA online classes are scheduled.",
+  "/global-classes"
 );
 };
 
@@ -26,7 +28,7 @@ export default async function GlobalClassesPage() {
         title="Online learning, planned around your region"
         description="Explore the countries and regions we serve for scheduling guidance."
       >
-        <Button asChild size="lg" className="bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
+        <Button asChild size="lg" className="bg-brand-gold text-brand-ivory hover:bg-brand-gold/90">
           <Link href="/free-trial">
             Book a free trial <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
@@ -53,6 +55,12 @@ export default async function GlobalClassesPage() {
           ))}
         </div>
       </section>
+      <PageStructuredData
+        path="/global-classes"
+        title="Global Classes"
+        description="Explore the regions where QSNA online classes are scheduled."
+        trail={[{ name: "Global Classes" }]}
+      />
     </>
   );
 }

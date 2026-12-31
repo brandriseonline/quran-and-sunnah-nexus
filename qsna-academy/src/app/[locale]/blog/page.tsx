@@ -7,11 +7,13 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Badge } from "@/components/ui/badge";
 import { getArticles } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Blog",
-  "Practical articles on Quran reading, Tajweed, Arabic and building a consistent Islamic learning routine."
+  "Practical articles on Quran reading, Tajweed, Arabic and building a consistent Islamic learning routine.",
+  "/blog"
 );
 };
 
@@ -65,6 +67,12 @@ export default async function BlogPage() {
           ))}
         </div>
       </section>
+      <PageStructuredData
+        path="/blog"
+        title="Blog"
+        description="Practical articles on Quran reading, Tajweed, Arabic and building a consistent Islamic learning routine."
+        trail={[{ name: "Blog" }]}
+      />
     </>
   );
 }

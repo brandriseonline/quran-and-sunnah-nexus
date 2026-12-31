@@ -33,9 +33,17 @@ export function proxy(request: NextRequest) {
 
   const locale = preferredLocale(request);
   const url = request.nextUrl.clone();
-  url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  const legacyTeacherProfile = /^\/teachers\/[^/]+\/?$/.test(pathname);
+  if (legacyTeacherProfile) {
+    url.pathname = `/${locale}/teachers`;
+  } else {
+    url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
+  }
 
-  return withLocaleCookie(NextResponse.redirect(url), locale);
+  return withLocaleCookie(
+    NextResponse.redirect(url, legacyTeacherProfile ? 308 : 307),
+    locale
+  );
 }
 
 export const config = {

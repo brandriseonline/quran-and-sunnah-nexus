@@ -24,12 +24,15 @@ import { CtaSection } from "@/components/sections/cta";
 import { PricingPlans } from "@/components/pricing/pricing-plans";
 import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
+import { faqPageSchema } from "@/lib/structured-data";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Pricing",
-  "Flexible, consultation-based Quran and Islamic class pricing tailored to each student's learning needs."
+  "Flexible, consultation-based Quran and Islamic class pricing tailored to each student's learning needs.",
+  "/pricing"
 );
 };
 
@@ -171,7 +174,7 @@ export default function PricingPage() {
                 key={point}
                 className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/85"
               >
-                <Check className="size-3.5 text-brand-gold" aria-hidden="true" />
+                <Check className="size-3.5 text-brand-gold-light" aria-hidden="true" />
                 {point}
               </span>
             ))}
@@ -182,7 +185,7 @@ export default function PricingPage() {
           href="/contact"
           className={cn(
             buttonVariants({ size: "lg" }),
-            "bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90"
+            "bg-brand-gold text-brand-ivory hover:bg-brand-gold/90"
           )}
         >
           Discuss Your Pricing <ArrowRight className="size-4" aria-hidden="true" />
@@ -328,7 +331,7 @@ export default function PricingPage() {
               <ul className="mt-6 space-y-3 text-sm leading-6 text-white/85">
                 {["Supports tutor time and learning resources", "Progress updates can be shared where appropriate", "Support one student or discuss another arrangement"].map((point) => (
                   <li key={point} className="flex gap-3">
-                    <Check className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
+                    <Check className="mt-0.5 size-4 shrink-0 text-brand-gold-light" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -336,10 +339,10 @@ export default function PricingPage() {
             </div>
 
             <div className="rounded-2xl border border-white/15 bg-white/5 p-6 text-center">
-              <p className="text-xs font-semibold tracking-[0.16em] text-white/60 uppercase">
+              <p className="text-xs font-semibold tracking-[0.16em] text-white/75 uppercase">
                 Sponsorship support
               </p>
-              <div className="mx-auto mt-4 flex size-16 items-center justify-center rounded-full border border-brand-gold/30 bg-brand-gold/10 text-brand-gold">
+              <div className="mx-auto mt-4 flex size-16 items-center justify-center rounded-full border border-brand-gold-light/30 bg-brand-gold-light/10 text-brand-gold-light">
                 <span className="font-heading text-3xl font-semibold" aria-hidden="true">$</span>
               </div>
               <p className="mt-4 text-sm leading-6 text-white/75">
@@ -353,13 +356,13 @@ export default function PricingPage() {
                 rel="noopener noreferrer"
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "mt-6 w-full bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90"
+                  "mt-6 w-full bg-brand-gold-light text-brand-charcoal hover:bg-brand-gold-light/90"
                 )}
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
                 Discuss Sponsorship
               </a>
-              <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-white/55">
+              <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-white/75">
                 <ShieldCheck className="size-3.5" aria-hidden="true" />
                 Details confirmed directly by the academy
               </p>
@@ -406,6 +409,15 @@ export default function PricingPage() {
       <CtaSection
         title="Start with a 3-day free trial"
         description="Meet a qualified teacher, discuss your goals, and choose a suitable learning plan with fees agreed after consultation."
+      />
+      <PageStructuredData
+        path="/pricing"
+        title="Pricing"
+        description="Flexible, consultation-based Quran and Islamic class pricing tailored to each student's learning needs."
+        trail={[{ name: "Pricing" }]}
+        extras={[faqPageSchema(pricingFaqs)].filter(
+          (schema): schema is Record<string, unknown> => Boolean(schema)
+        )}
       />
     </>
   );

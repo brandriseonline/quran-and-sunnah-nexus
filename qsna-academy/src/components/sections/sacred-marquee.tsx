@@ -53,7 +53,7 @@ export function SacredMarquee({
               {hadith.arabic}
             </span>
             <span
-              className={`shrink-0 rotate-45 bg-brand-gold ${compact ? "size-1.5" : "size-2.5"}`}
+              className={`shrink-0 rotate-45 bg-brand-gold-light ${compact ? "size-1.5" : "size-2.5"}`}
               aria-hidden="true"
             />
           </div>

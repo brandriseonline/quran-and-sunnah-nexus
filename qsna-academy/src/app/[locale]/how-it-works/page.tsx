@@ -6,11 +6,13 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { CtaSection } from "@/components/sections/cta";
 import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "How it works",
-  "The public-facing QSNA learner journey in clear steps."
+  "The public-facing QSNA learner journey in clear steps.",
+  "/how-it-works"
 );
 };
 
@@ -83,6 +85,12 @@ export default function HowItWorksPage() {
       <CtaSection
         title="Ready to send a trial request?"
         description="Fill the form and WhatsApp will open with your details ready to send to the academy."
+      />
+      <PageStructuredData
+        path="/how-it-works"
+        title="How it works"
+        description="The public-facing QSNA learner journey in clear steps."
+        trail={[{ name: "How it works" }]}
       />
     </>
   );
