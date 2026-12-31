@@ -19,6 +19,8 @@ import {
   getTestimonials,
 } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
+import { faqPageSchema } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -28,7 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { getDictionaryByLocale } = await import("@/i18n/dictionaries");
   const { createTranslator } = await import("@/i18n/translate");
   const t = createTranslator(getDictionaryByLocale(l));
-  return await pageMetadata(t("home.meta.title"), t("metadata.description"), l, "/");
+  return await pageMetadata(t("metadata.homeTitle"), t("metadata.description"), "/", {
+    locale: l,
+    keywords: t("metadata.homeKeywords"),
+  });
 }
 
 export default async function Home() {
@@ -215,6 +220,14 @@ export default async function Home() {
       <CtaSection
         title={t("home.cta.title")}
         description={t("home.cta.description")}
+      />
+      <PageStructuredData
+        path="/"
+        title="metadata.homeTitle"
+        description="metadata.description"
+        extras={[faqPageSchema(faqGroups.slice(0, 2).flatMap((group) => group.items))].filter(
+          (schema): schema is Record<string, unknown> => Boolean(schema)
+        )}
       />
     </>
   );

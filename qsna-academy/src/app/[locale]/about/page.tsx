@@ -19,11 +19,13 @@ import { CtaSection } from "@/components/sections/cta";
 import { buttonVariants } from "@/components/ui/button";
 import { getCategories } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "About",
-  "Learn about the mission, teaching approach and qualified teachers at Quran & Sunnah Nexus Academy."
+  "metadata.aboutDescription",
+  "/about"
 );
 };
 
@@ -272,6 +274,12 @@ export default async function AboutPage() {
       <CtaSection
         title="Start with a conversation"
         description="Tell us what you would like to learn and we will help you choose a suitable course, teacher and starting point."
+      />
+      <PageStructuredData
+        path="/about"
+        title="About"
+        description="metadata.aboutDescription"
+        trail={[{ name: "About" }]}
       />
     </>
   );

@@ -48,7 +48,7 @@ export function PageHero({
         )}
         {eyebrow && (
           <p
-            className="hero-reveal mb-4 text-xs font-semibold tracking-[0.22em] text-white/70 uppercase"
+            className="hero-reveal mb-4 text-xs font-semibold tracking-[0.22em] text-white/80 uppercase"
             style={{ animationDelay: "120ms" }}
           >
             {eyebrow}

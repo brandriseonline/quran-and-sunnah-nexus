@@ -262,7 +262,7 @@ export function Header() {
           </div>
 
           <LanguageSwitcher className="ms-1 hidden xl:flex" />
-          <Button asChild size="sm" className="ms-1 bg-brand-gold px-3 text-[13px] text-brand-charcoal hover:bg-brand-gold/90">
+          <Button asChild size="sm" className="ms-1 bg-brand-gold px-3 text-[13px] text-brand-ivory hover:bg-brand-gold/90">
             <LocaleLink href={trialNavLink.href}>
               {labelFor(trialNavLink.label)} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
             </LocaleLink>
@@ -383,7 +383,7 @@ export function Header() {
               </li>
 
               <li className="pt-2">
-                <Button asChild className="w-full bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
+                <Button asChild className="w-full bg-brand-gold text-brand-ivory hover:bg-brand-gold/90">
                   <LocaleLink href={trialNavLink.href}>
                     {labelFor(trialNavLink.label)} <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
                   </LocaleLink>

@@ -26,6 +26,8 @@ import {
   getCoursesByCategory,
 } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { courseSchema } from "@/lib/structured-data";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 type CourseDetailProps = {
@@ -51,10 +53,14 @@ export async function generateMetadata({ params }: CourseDetailProps): Promise<M
     getCourseBySlug(slug, locale),
     getCourseDetailBySlug(slug, locale),
   ]);
-  if (!course) return await pageMetadata("Course not found", "The requested course could not be found.");
+  if (!course)
+    return await pageMetadata("Course not found", "The requested course could not be found.", `/courses/${slug}`, {
+      noIndex: true,
+    });
   return await pageMetadata(
     course.title,
-    detail?.description ?? course.summary ?? `${course.title} — course details awaiting confirmation.`
+    detail?.description ?? course.summary ?? `${course.title} — course details awaiting confirmation.`,
+    `/courses/${slug}`
   );
 }
 
@@ -285,6 +291,19 @@ export default async function CourseDetailPage({ params }: CourseDetailProps) {
       <CtaSection
         title="Want guidance choosing a course?"
         description="Send an enquiry describing what you would like to study and the academy can advise on a starting point."
+      />
+      <PageStructuredData
+        path={`/courses/${course.slug}`}
+        title={course.title}
+        description={detail?.description ?? course.summary ?? `${course.title} course details at Quran & Sunnah Nexus Academy.`}
+        trail={[
+          { name: "Courses", path: "/courses" },
+          ...(category ? [{ name: category.name, path: `/courses/category/${category.slug}` }] : []),
+          { name: course.title },
+        ]}
+        extras={[courseSchema(course, detail, locale)].filter(
+          (schema): schema is Record<string, unknown> => Boolean(schema)
+        )}
       />
     </>
   );

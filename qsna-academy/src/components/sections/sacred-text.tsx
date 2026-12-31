@@ -17,7 +17,7 @@ export function SacredText({ hadith, className, animated = true }: SacredTextPro
       <div className="container-qsna relative py-12 sm:py-14">
         <div className="mx-auto max-w-4xl text-center">
           {hadith.bismillah && (
-            <p dir="rtl" lang="ar" className="font-arabic text-xl leading-relaxed text-brand-gold sm:text-2xl">
+            <p dir="rtl" lang="ar" className="font-arabic text-xl leading-relaxed text-brand-gold-light sm:text-2xl">
               {hadith.bismillah}
             </p>
           )}
@@ -40,7 +40,7 @@ export function SacredText({ hadith, className, animated = true }: SacredTextPro
           {hadith.english}
         </p>
 
-        <p className="mt-6 text-center text-xs font-medium tracking-wide text-brand-gold">
+        <p className="mt-6 text-center text-xs font-medium tracking-wide text-brand-gold-light">
           {hadith.references.join(" · ")}
         </p>
       </div>

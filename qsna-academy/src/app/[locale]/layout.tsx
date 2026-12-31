@@ -11,6 +11,9 @@ import { defaultLocale, isLocale, localeDirections, locales } from "@/i18n/confi
 import { getDictionaryByLocale } from "@/i18n/dictionaries";
 import { createTranslator } from "@/i18n/translate";
 import { siteConfig } from "@/data/site-config";
+import { getSiteUrl, isProductionSite, localizedUrl } from "@/lib/site-url";
+import { globalSchemas } from "@/lib/structured-data";
+import { StructuredData } from "@/components/seo/structured-data";
 
 type LocaleLayoutProps = {
   children: React.ReactNode;
@@ -26,21 +29,45 @@ export async function generateMetadata({ params }: LocaleLayoutProps): Promise<M
   const activeLocale = isLocale(locale) ? locale : defaultLocale;
   const t = createTranslator(getDictionaryByLocale(activeLocale));
 
+  const baseUrl = getSiteUrl();
+  const canonical = localizedUrl(activeLocale);
+  const indexable = isProductionSite();
+
   return {
+    ...(baseUrl ? { metadataBase: new URL(baseUrl) } : {}),
     title: {
       default: t("metadata.defaultTitle"),
       template: t("metadata.titleTemplate"),
     },
     description: t("metadata.description"),
     applicationName: siteConfig.name,
+    ...(canonical
+      ? {
+          alternates: {
+            canonical,
+            languages: {
+              en: localizedUrl("en") ?? "/en",
+              ur: localizedUrl("ur") ?? "/ur",
+              ar: localizedUrl("ar") ?? "/ar",
+              "x-default": localizedUrl("en") ?? "/en",
+            },
+          },
+        }
+      : {}),
     openGraph: {
       title: siteConfig.name,
       description: t("metadata.description"),
       siteName: siteConfig.name,
       type: "website",
       locale: activeLocale === "en" ? "en_US" : activeLocale === "ur" ? "ur_PK" : "ar_SA",
+      ...(canonical ? { url: canonical } : {}),
     },
-    robots: { index: false, follow: false },
+    twitter: {
+      card: "summary_large_image",
+      title: siteConfig.name,
+      description: t("metadata.description"),
+    },
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 
@@ -61,6 +88,7 @@ export default async function RootLayout({ children, params }: LocaleLayoutProps
           }}
         />
         <I18nProvider locale={locale} dictionary={dictionary}>
+          <StructuredData data={globalSchemas(locale)} />
           <DomTranslator />
           <a href="#main-content" className="skip-link">
             {t("skip.mainContent")}

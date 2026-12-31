@@ -12,6 +12,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { categoryImages } from "@/data/category-images";
 import { getCategories, getCategoryBySlug, getCoursesByCategory, getSacredTextById } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 type CategoryPageProps = {
   params: Promise<{ categorySlug: string }>;
@@ -26,8 +27,14 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
   const { categorySlug } = await params;
   const locale = await getCurrentLocale();
   const category = await getCategoryBySlug(categorySlug, locale);
-  if (!category) return await pageMetadata("Category not found", "The requested course category could not be found.");
-  return await pageMetadata(category.name, category.description);
+  if (!category)
+    return await pageMetadata(
+      "Category not found",
+      "The requested course category could not be found.",
+      `/courses/category/${categorySlug}`,
+      { noIndex: true }
+    );
+  return await pageMetadata(category.name, category.description, `/courses/category/${category.slug}`);
 }
 
 export default async function CategoryPage({ params }: CategoryPageProps) {
@@ -92,6 +99,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <CtaSection
         title="Not sure which course to start with?"
         description="Send an enquiry and the academy can guide you to a suitable starting point."
+      />
+      <PageStructuredData
+        path={`/courses/category/${category.slug}`}
+        title={category.name}
+        description={category.description}
+        trail={[{ name: "Courses", path: "/courses" }, { name: category.name }]}
       />
     </>
   );

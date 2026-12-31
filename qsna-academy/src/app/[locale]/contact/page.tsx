@@ -9,13 +9,15 @@ import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { siteConfig } from "@/data/site-config";
 import { getCourses } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Contact",
-  "Contact QSNA by WhatsApp or the online enquiry form for courses, scheduling and free trials."
+  "Contact QSNA by WhatsApp or the online enquiry form for courses, scheduling and free trials.",
+  "/contact"
 );
 };
 
@@ -36,7 +38,7 @@ export default async function ContactPage() {
           rel="noopener noreferrer"
           className={cn(
             buttonVariants({ size: "lg" }),
-            "bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90"
+            "bg-brand-gold text-brand-ivory hover:bg-brand-gold/90"
           )}
         >
           <WhatsAppIcon className="size-4" aria-hidden="true" /> Chat on WhatsApp
@@ -161,7 +163,7 @@ export default async function ContactPage() {
                 href="/free-trial"
                 className={cn(
                   buttonVariants({ size: "lg" }),
-                  "mt-5 bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90"
+                  "mt-5 bg-brand-gold text-brand-ivory hover:bg-brand-gold/90"
                 )}
               >
                 Book free trial <ArrowRight className="size-4" aria-hidden="true" />
@@ -174,6 +176,12 @@ export default async function ContactPage() {
           />
         </div>
       </section>
+      <PageStructuredData
+        path="/contact"
+        title="Contact"
+        description="Contact QSNA by WhatsApp or the online enquiry form for courses, scheduling and free trials."
+        trail={[{ name: "Contact" }]}
+      />
     </>
   );
 }

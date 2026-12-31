@@ -47,7 +47,7 @@ const ageGroups = [
 
 function fieldClass(hasError?: boolean) {
   return cn(
-    "mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground shadow-sm outline-none placeholder:text-muted-foreground/70 focus-visible:border-brand-emerald focus-visible:ring-2 focus-visible:ring-brand-emerald/25 disabled:cursor-not-allowed disabled:opacity-70",
+    "mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground shadow-sm outline-none placeholder:text-muted-foreground focus-visible:border-brand-emerald focus-visible:ring-2 focus-visible:ring-brand-emerald/25 disabled:cursor-not-allowed disabled:opacity-70",
     hasError && "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/25"
   );
 }

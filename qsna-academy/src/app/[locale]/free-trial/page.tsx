@@ -7,12 +7,15 @@ import { FreeTrialForm } from "@/components/forms/free-trial-form";
 import { siteConfig } from "@/data/site-config";
 import { getCourses } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Book a Free Trial",
-  "Book a complimentary 3-day QSNA trial and learn what the first classes include."
+  "Book a complimentary 3-day QSNA trial and learn what the first classes include.",
+  "/free-trial",
+  { keywords: "metadata.trialKeywords" }
 );
 };
 
@@ -85,6 +88,12 @@ export default async function FreeTrialPage() {
 
         <FreeTrialForm courses={courses.map((course) => ({ id: course.slug, title: course.title }))} />
       </section>
+      <PageStructuredData
+        path="/free-trial"
+        title="Book a Free Trial"
+        description="Book a complimentary 3-day QSNA trial and learn what the first classes include."
+        trail={[{ name: "Book a Free Trial" }]}
+      />
     </>
   );
 }

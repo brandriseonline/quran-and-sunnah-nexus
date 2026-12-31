@@ -6,11 +6,13 @@ import { PageHero } from "@/components/layout/page-hero";
 import { CtaSection } from "@/components/sections/cta";
 import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Our Faculty",
-  "Learn about the qualified teaching faculty at Quran & Sunnah Nexus Academy."
+  "Learn about the qualified teaching faculty at Quran & Sunnah Nexus Academy.",
+  "/teachers"
 );
 };
 
@@ -58,7 +60,7 @@ export default function FacultyPage() {
           <div className="surface overflow-hidden border-brand-emerald/15">
             <div className="grid gap-0 lg:grid-cols-[0.95fr_1.05fr]">
               <div className="bg-brand-emerald p-8 text-white sm:p-10">
-                <p className="text-xs font-semibold tracking-[0.2em] text-brand-gold uppercase">Faculty commitment</p>
+                <p className="text-xs font-semibold tracking-[0.2em] text-brand-gold-light uppercase">Faculty commitment</p>
                 <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight sm:text-4xl">
                   Knowledge rooted in revelation, guided with wisdom.
                 </h2>
@@ -71,7 +73,7 @@ export default function FacultyPage() {
                     const Icon = item.icon;
                     return (
                       <div key={item.title} className="rounded-2xl border border-white/12 bg-white/5 p-4">
-                        <Icon className="size-5 text-brand-gold" aria-hidden="true" />
+                        <Icon className="size-5 text-brand-gold-light" aria-hidden="true" />
                         <h3 className="mt-3 font-heading text-base font-semibold text-white">{item.title}</h3>
                         <p className="mt-2 text-sm leading-6 text-white/75">{item.text}</p>
                       </div>
@@ -130,6 +132,12 @@ export default function FacultyPage() {
       <CtaSection
         title="Learn with our qualified faculty"
         description="Book a free trial and the academy will guide you to a suitable starting point through official communication channels."
+      />
+      <PageStructuredData
+        path="/teachers"
+        title="Our Faculty"
+        description="Learn about the qualified teaching faculty at Quran & Sunnah Nexus Academy."
+        trail={[{ name: "Our Faculty" }]}
       />
     </>
   );

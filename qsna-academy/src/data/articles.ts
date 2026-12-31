@@ -9,7 +9,7 @@ export const articles: Article[] = [
     category: "Learning habits",
     publishedAt: "2026-12-08",
     image: "/Gemini_Generated_Image_tiq0artiq0artiq0.jpg",
-    imageAlt: "Quran foundations learning path artwork",
+    imageAlt: "Illustrative artwork for building a steady Quran reading routine",
     body: [
       "Many learners begin with a burst of energy, study for long hours for a few days, and then find it difficult to continue. A steady routine is usually more beneficial than an ambitious start that cannot be maintained. The aim is not to finish everything quickly, but to build a lifelong relationship with the Quran.",
       "The Prophet ﷺ taught that the most beloved deeds to Allah are those done consistently, even if they are small. This principle is especially helpful for Quran learning. Ten focused minutes every day can produce more progress over a year than occasional long sessions followed by weeks of no study.",
@@ -30,7 +30,7 @@ export const articles: Article[] = [
     category: "Study skills",
     publishedAt: "2026-12-04",
     image: "/Gemini_Generated_Image_p07u1gp07u1gp07u.jpg",
-    imageAlt: "Arabic learning path artwork",
+    imageAlt: "Illustrative artwork for asking clearer questions in an online Islamic class",
     body: [
       "Online classes can move quickly, and it is easy to reach the end of a lesson without fully understanding one point. Asking a good question is one of the most useful learning skills a student can develop. A clear question helps the teacher see exactly where the difficulty is and gives you a better answer.",
       "The first step is to be specific. Instead of saying, “I do not understand Tajweed,” try to identify the exact issue. For example, you might say, “I am not sure how to pronounce the ghunnah in this example,” or “I do not understand why this letter is read heavily rather than lightly.”",
@@ -51,7 +51,7 @@ export const articles: Article[] = [
     category: "Quran",
     publishedAt: "2026-11-28",
     image: "/Gemini_Generated_Image_2geekb2geekb2gee.jpg",
-    imageAlt: "Islamic knowledge learning path artwork",
+    imageAlt: "Illustrative artwork for understanding common Tajweed terms",
     body: [
       "Tajweed is the study of reciting the Quran correctly, giving every letter its right and its due. When you begin Tajweed classes, your teacher may use Arabic terms that sound unfamiliar at first. Learning a few common terms makes corrections easier to understand and remember, but it does not replace listening and practising with a teacher.",
       "Makharij refers to the articulation points of the letters. It is about where a sound is produced: the throat, the tongue, the lips, the nasal cavity or the oral cavity. For example, the letter ha (ح) comes from the middle of the throat, while the letter ba (ب) is produced with the lips. A teacher can show you the correct placement and listen to your attempt.",
@@ -72,7 +72,7 @@ export const articles: Article[] = [
     category: "Family learning",
     publishedAt: "2026-11-20",
     image: "/Gemini_Generated_Image_7o42ef7o42ef7o42.jpg",
-    imageAlt: "Personal development learning path artwork",
+    imageAlt: "Illustrative artwork for learning the Quran together as a family",
     body: [
       "Learning the Quran together can strengthen a family and make study a normal part of daily life. It can also become a source of pressure if parents expect the same pace from every child. A good family routine is short, predictable and encouraging. The goal is to build a positive relationship with the Quran, not to turn the home into a competition.",
       "Choose a realistic time that the family can keep. Ten minutes after Maghrib or a short session before bedtime is often easier than a long weekend lesson. Keep the atmosphere calm and avoid using the session as a punishment. If children know that the routine is part of the day, they are more likely to accept it.",

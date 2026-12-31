@@ -6,11 +6,13 @@ import { PageHero } from "@/components/layout/page-hero";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { buttonVariants } from "@/components/ui/button";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Learning Paths",
-  "Discover a structured learning journey designed to help you grow in Quran, Arabic and Islamic knowledge."
+  "Discover a structured learning journey designed to help you grow in Quran, Arabic and Islamic knowledge.",
+  "/learning-paths"
 );
 };
 
@@ -141,6 +143,12 @@ export default function LearningPathsPage() {
           </Link>
         </div>
       </section>
+      <PageStructuredData
+        path="/learning-paths"
+        title="Learning Paths"
+        description="Discover a structured learning journey designed to help you grow in Quran, Arabic and Islamic knowledge."
+        trail={[{ name: "Learning Paths" }]}
+      />
     </>
   );
 }

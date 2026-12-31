@@ -68,7 +68,7 @@ const contactMethods = ["WhatsApp", "Email", "Either is fine"];
 
 function fieldClass(hasError?: boolean) {
   return cn(
-    "mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground shadow-sm outline-none placeholder:text-muted-foreground/70 focus-visible:border-brand-emerald focus-visible:ring-2 focus-visible:ring-brand-emerald/25 disabled:cursor-not-allowed disabled:opacity-70",
+    "mt-2 h-11 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground shadow-sm outline-none placeholder:text-muted-foreground focus-visible:border-brand-emerald focus-visible:ring-2 focus-visible:ring-brand-emerald/25 disabled:cursor-not-allowed disabled:opacity-70",
     hasError && "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/25"
   );
 }
@@ -244,7 +244,7 @@ export function ContactForm({ courses }: ContactFormProps) {
               <WhatsAppIcon className="size-4" aria-hidden="true" /> {t("Message on WhatsApp")}
             </a>
           </Button>
-          <Button onClick={resetForm} className="bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
+          <Button onClick={resetForm} className="bg-brand-gold text-brand-ivory hover:bg-brand-gold/90">
             {t("Send another enquiry")}
           </Button>
         </div>
@@ -261,7 +261,7 @@ export function ContactForm({ courses }: ContactFormProps) {
       className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_18px_50px_-42px_rgba(23,76,58,0.65)]"
     >
       <div className="border-b border-white/10 bg-brand-emerald p-6 text-white sm:p-8">
-        <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold uppercase">
+        <p className="text-xs font-semibold tracking-[0.18em] text-brand-gold-light uppercase">
           {t("Send a message")}
         </p>
         <h2 className="mt-3 font-heading text-2xl font-semibold text-white sm:text-3xl">
@@ -531,7 +531,7 @@ export function ContactForm({ courses }: ContactFormProps) {
             type="submit"
             size="lg"
             disabled={isSubmitting}
-            className="mt-6 w-full bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90 disabled:opacity-60"
+            className="mt-6 w-full bg-brand-gold text-brand-ivory hover:bg-brand-gold/90 disabled:opacity-60"
           >
             {isSubmitting ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}
             {isSubmitting ? t("Sending...") : t("Send message")}

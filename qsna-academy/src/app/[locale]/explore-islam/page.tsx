@@ -8,11 +8,13 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getFeaturedCourses, getSacredTextById } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Explore Islam",
-  "A gentle starting point for learners new to Quran, Sunnah and Islamic studies."
+  "A gentle starting point for learners new to Quran, Sunnah and Islamic studies.",
+  "/explore-islam"
 );
 };
 
@@ -48,7 +50,7 @@ export default async function ExploreIslamPage() {
         title="Begin with a calm, guided introduction"
         description="A welcoming route for new learners who want to understand the Quran, the Sunnah and the basics of Islamic belief and practice."
       >
-        <Button asChild size="lg" className="bg-brand-gold text-brand-charcoal hover:bg-brand-gold/90">
+        <Button asChild size="lg" className="bg-brand-gold text-brand-ivory hover:bg-brand-gold/90">
           <Link href="/free-trial">
             Book a free trial <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
@@ -104,6 +106,12 @@ export default async function ExploreIslamPage() {
           ))}
         </div>
       </section>
+      <PageStructuredData
+        path="/explore-islam"
+        title="Explore Islam"
+        description="A gentle starting point for learners new to Quran, Sunnah and Islamic studies."
+        trail={[{ name: "Explore Islam" }]}
+      />
     </>
   );
 }

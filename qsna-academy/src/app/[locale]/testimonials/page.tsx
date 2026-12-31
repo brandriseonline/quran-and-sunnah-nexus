@@ -4,11 +4,13 @@ import { PageHero } from "@/components/layout/page-hero";
 import { TestimonialCard } from "@/components/sections/testimonial-card";
 import { getTestimonials } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Student Reviews",
-  "Read student feedback about learning Quran, Arabic and Islamic studies with QSNA."
+  "Read student feedback about learning Quran, Arabic and Islamic studies with QSNA.",
+  "/testimonials"
 );
 };
 
@@ -30,6 +32,12 @@ export default async function TestimonialsPage() {
           ))}
         </div>
       </section>
+      <PageStructuredData
+        path="/testimonials"
+        title="Student Reviews"
+        description="Read student feedback about learning Quran, Arabic and Islamic studies with QSNA."
+        trail={[{ name: "Student Reviews" }]}
+      />
     </>
   );
 }

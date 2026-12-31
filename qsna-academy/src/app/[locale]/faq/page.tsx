@@ -5,11 +5,14 @@ import { FaqList } from "@/components/sections/faq-list";
 import { CtaSection } from "@/components/sections/cta";
 import { getFaqGroups } from "@/lib/data";
 import { pageMetadata } from "@/lib/metadata";
+import { faqPageSchema } from "@/lib/structured-data";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "FAQ",
-  "Answers to common questions about Quran & Sunnah Nexus Academy courses, classes, fees and enrolment."
+  "metadata.faqDescription",
+  "/faq"
 );
 };
 
@@ -30,6 +33,15 @@ export default async function FaqPage() {
       <CtaSection
         title="Still have a question?"
         description="Send a message or chat on WhatsApp and the academy will help you choose the right next step."
+      />
+      <PageStructuredData
+        path="/faq"
+        title="FAQ"
+        description="metadata.faqDescription"
+        trail={[{ name: "FAQ" }]}
+        extras={[faqPageSchema(groups.flatMap((group) => group.items))].filter(
+          (schema): schema is Record<string, unknown> => Boolean(schema)
+        )}
       />
     </>
   );

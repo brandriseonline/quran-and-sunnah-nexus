@@ -6,11 +6,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
-      {
-        source: "/teachers/:slug",
-        destination: "/teachers",
-        permanent: true,
-      },
+      { source: "/en/teachers/:slug", destination: "/en/teachers", permanent: true },
+      { source: "/ur/teachers/:slug", destination: "/ur/teachers", permanent: true },
+      { source: "/ar/teachers/:slug", destination: "/ar/teachers", permanent: true },
     ];
   },
   turbopack: {

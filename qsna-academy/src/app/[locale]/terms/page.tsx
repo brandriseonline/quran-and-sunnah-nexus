@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 import { pageMetadata } from "@/lib/metadata";
+import { PageStructuredData } from "@/components/seo/page-structured-data";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await pageMetadata(
   "Terms",
-  "Initial terms for the QSNA Stage 1 review build, pending legal review."
+  "metadata.termsDescription",
+  "/terms"
 );
 };
 
@@ -50,6 +52,12 @@ export default function TermsPage() {
           ))}
         </div>
       </section>
+      <PageStructuredData
+        path="/terms"
+        title="Terms"
+        description="metadata.termsDescription"
+        trail={[{ name: "Terms" }]}
+      />
     </>
   );
 }

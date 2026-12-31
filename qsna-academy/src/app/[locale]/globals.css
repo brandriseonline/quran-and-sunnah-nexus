@@ -40,6 +40,7 @@
   --color-brand-emerald-soft: var(--brand-emerald-soft);
   --color-brand-ivory: var(--brand-ivory);
   --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-light: var(--brand-gold-light);
   --color-brand-charcoal: var(--brand-charcoal);
   --font-sans: var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -58,9 +59,10 @@
   --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-arabic: "Noto Naskh Arabic", "Amiri", serif;
   --brand-emerald: #174c3a;
-  --brand-emerald-soft: #267456;
+  --brand-emerald-soft: #216649;
   --brand-ivory: #f7f4ec;
-  --brand-gold: #b18a43;
+  --brand-gold: #7d5a1e;
+  --brand-gold-light: #dfc48a;
   --brand-charcoal: #26352f;
   --background: #e8e0ce;
   --foreground: #26352f;
@@ -73,13 +75,13 @@
   --secondary: #e7f0ea;
   --secondary-foreground: #174c3a;
   --muted: #ddd3be;
-  --muted-foreground: #55635b;
+  --muted-foreground: #4b594f;
   --accent: #e8e0ce;
   --accent-foreground: #26352f;
   --destructive: #9b2c2c;
   --border: #cfc3ab;
   --input: #cfc3ab;
-  --ring: #b18a43;
+  --ring: #7d5a1e;
   --chart-1: #174c3a;
   --chart-2: #267456;
   --chart-3: #b18a43;
@@ -93,7 +95,7 @@
   --sidebar-accent: #e7f0ea;
   --sidebar-accent-foreground: #174c3a;
   --sidebar-border: #cfc3ab;
-  --sidebar-ring: #b18a43;
+  --sidebar-ring: #7d5a1e;
 }
 
 .dark {
@@ -258,9 +260,18 @@
   will-change: auto;
 }
 
+.sacred-banner:hover .sacred-banner-track,
+.sacred-banner:hover .sacred-banner-track-right,
+.sacred-banner:focus-within .sacred-banner-track,
+.sacred-banner:focus-within .sacred-banner-track-right {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-reveal,
-  .hero-background {
+  .hero-background,
+  .sacred-banner-track,
+  .sacred-banner-track-right {
     animation: none;
   }
 
